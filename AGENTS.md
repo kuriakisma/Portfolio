@@ -122,6 +122,18 @@ Do not claim successful validation without evidence.
 - Review diffs before committing.
 - Never commit secrets, credentials or generated build artifacts.
 
+## Git Ignore & Repository Hygiene
+
+- Maintain a project-specific `.gitignore`.
+- Never commit `node_modules/`, build output, caches, temporary files or local environment files.
+- Keep `package-lock.json` tracked.
+- Keep source code, project documentation, agent instructions and GitHub Actions workflows tracked.
+- Never store credentials, API keys, access tokens or private certificates in the repository.
+- Keep `.env.example` with placeholder values whenever environment variables are required.
+- Do not blindly add files or directories to `.gitignore` without understanding their purpose.
+- Review `git status --ignored` when investigating repository hygiene.
+- Before every commit, verify that no secrets, generated files or unintended personal information are included.
+
 ## 10. Definition of Done
 
 A task is complete only when:
