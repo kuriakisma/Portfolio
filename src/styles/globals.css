@@ -90,6 +90,7 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
@@ -103,6 +104,7 @@ body {
   background-color: var(--color-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -455,5 +457,91 @@ li {
   .edu-grid,
   .about-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Hero — caja de foto con marco y logo en la esquina inferior izquierda */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: center;
+}
+
+.hero-content {
+  max-width: 64ch;
+}
+
+.hero-visual {
+  display: flex;
+  justify-content: center;
+}
+
+/* Marco de la foto */
+.photo-box {
+  position: relative;
+  display: inline-block;
+  border: 3px solid var(--color-border);
+  background: var(--color-background);
+  overflow: visible;
+  max-width: 100%;
+}
+
+.photo {
+  width: 260px;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Esquina inferior izquierda — centro del logo justo en el vértice, preparado para el cubo Rubik */
+.photo-corner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.corner-logo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 260px;
+  height: 260px;
+  max-width: none;
+  transform: translate(-50%, 50%);
+  display: block;
+}
+
+/* Desktop: caja de foto más grande y logo más visible en la esquina */
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: 1fr 280px;
+    gap: var(--space-16);
+  }
+
+  .photo {
+    width: 300px;
+    height: 300px;
+  }
+
+  .corner-logo {
+    width: 320px;
+    height: 320px;
+  }
+}
+
+/* Pantallas grandes: caja y logo aún más grandes */
+@media (min-width: 1024px) {
+  .photo {
+    width: 340px;
+    height: 340px;
+  }
+
+  .corner-logo {
+    width: 400px;
+    height: 400px;
   }
 }
