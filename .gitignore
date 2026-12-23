@@ -44,6 +44,9 @@ Thumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 
+# Ideas descartadas / prototipos no utilizados (no se suben a GitHub)
+discarded-ideas/
+
 # Misc
 .cache/
 .parcel-cache/
