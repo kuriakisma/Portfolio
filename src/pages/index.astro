@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import RubiksCube from '../components/RubiksCube.astro';
 
 const siteTitle = 'Portfolio Profesional — Desarrollo Web';
 const siteDescription = 'Portfolio optimizado para sistemas ATS y reclutamiento basado en IA. Desarrollo con Astro, TypeScript y diseño minimalista.';
@@ -31,8 +32,7 @@ const siteDescription = 'Portfolio optimizado para sistemas ATS y reclutamiento 
                 class="photo"
               />
               <div class="photo-corner" id="photo-corner" data-cube-container>
-                <!-- Logo en la esquina inferior izquierda. Aquí irá después la animación del cubo Rubik. -->
-                <img src="/logo.svg" alt="" class="corner-logo" />
+                <RubiksCube class="corner-cube" />
               </div>
             </div>
           </div>

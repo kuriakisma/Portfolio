@@ -494,7 +494,7 @@ li {
   display: block;
 }
 
-/* Esquina inferior izquierda — centro del logo justo en el vértice, preparado para el cubo Rubik */
+/* Esquina inferior izquierda — centro del cubo Rubik justo en el vértice */
 .photo-corner {
   position: absolute;
   bottom: 0;
@@ -504,7 +504,7 @@ li {
   padding: 0;
 }
 
-.corner-logo {
+.corner-cube {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -515,7 +515,7 @@ li {
   display: block;
 }
 
-/* Desktop: caja de foto más grande y logo más visible en la esquina */
+/* Desktop: caja de foto más grande y cubo más visible en la esquina */
 @media (min-width: 768px) {
   .hero-grid {
     grid-template-columns: 1fr 280px;
@@ -527,20 +527,20 @@ li {
     height: 300px;
   }
 
-  .corner-logo {
+  .corner-cube {
     width: 320px;
     height: 320px;
   }
 }
 
-/* Pantallas grandes: caja y logo aún más grandes */
+/* Pantallas grandes: caja y cubo aún más grandes */
 @media (min-width: 1024px) {
   .photo {
     width: 340px;
     height: 340px;
   }
 
-  .corner-logo {
+  .corner-cube {
     width: 400px;
     height: 400px;
   }
