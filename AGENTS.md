@@ -122,6 +122,39 @@ Do not claim successful validation without evidence.
 - Review diffs before committing.
 - Never commit secrets, credentials or generated build artifacts.
 
+## 11. Sistema de Diseño y Arquitectura del Portfolio
+
+### Configuración centralizada
+La apariencia global del sitio se controla desde un único archivo de configuración:
+
+- `src/config/design.ts` — Tokens de diseño (tipografía, colores, espaciado, radios, sombras, breakpoints).
+- `src/styles/globals.css` — Variables CSS mapeadas desde `design.ts`, reset base, utilidades (`.container`, `.card`, `.btn`, `.skill-bar`) y estilos de layout.
+
+Para cambiar la tipografía del sitio, edita `design.ts` (campos `fonts.heading` y `fonts.body`) y sincroniza los mismos valores en las variables CSS `--font-heading` y `--font-body` de `globals.css`. No modifiques estilos dispersos por componentes.
+
+### Filosofía de diseño visual
+- Tema minimalista, fondo blanco o bright (colores claros).
+- Espacio en blanco generoso, tipografía sans-serif legible, un solo color de acento.
+- Sin sombras pesadas, sin degradados complejos, sin skill bars decorativas que dificulten la lectura ATS.
+- Todo el contenido profesional debe estar como texto real en el HTML, no exclusivamente dentro de imágenes, SVG, iconos o canvas.
+
+### Arquitectura de archivos
+- `src/pages/` — páginas del sitio (p. ej. `index.astro`).
+- `src/layouts/` — diseños reutilizables (`Layout.astro` con header, nav, footer y `<slot />`).
+- `src/components/` — componentes de interfaz aislados.
+- `src/styles/` — estilos globales y variables CSS.
+- `public/` — assets estáticos (favicon, logos, imágenes).
+- `tests/` — pruebas end-to-end (Playwright).
+
+### Estándares ATS y semántica
+- HTML5 semántico: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`.
+- Jerarquía de títulos: un solo `<h1>` por página (hero), `<h2>` en secciones, `<h3>` en subsecciones.
+- Enlaces de navegación con `href` reales y texto descriptivo.
+- Skip link de accesibilidad (`Saltar al contenido principal`).
+
+### Carpeta descartada
+- `discarded-ideas/` — prototipos y pruebas no utilizadas (favicons, componentes descartados). Nunca se commitea ni se sube a GitHub. Está listada en `.gitignore`.
+
 ## Git Ignore & Repository Hygiene
 
 - Maintain a project-specific `.gitignore`.
