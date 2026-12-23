@@ -1,5 +1,8 @@
 ---
-const { title } = Astro.props;
+import '../styles/globals.css';
+import RubikCube from '../components/RubikCube.astro';
+
+const { title = 'Portfolio Profesional', description = 'Portfolio optimizado para ATS y reclutamiento por IA' } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -7,10 +10,110 @@ const { title } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Portfolio profesional optimizado para ATS y reclutamiento por IA" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light" />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body>
-    <slot />
+    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+
+    <header class="site-header">
+      <div class="container">
+        <div class="header-inner">
+          <a href="/" class="logo" aria-label="Portfolio">
+            <RubikCube class="logo-cube" />
+            <span class="logo-text">Portfolio</span>
+          </a>
+          <nav class="main-nav">
+            <ul class="nav-list">
+              <li><a href="#inicio">Inicio</a></li>
+              <li><a href="#sobre-mi">Sobre mí</a></li>
+              <li><a href="#habilidades">Habilidades</a></li>
+              <li><a href="#experiencia">Experiencia</a></li>
+              <li><a href="#proyectos">Proyectos</a></li>
+              <li><a href="#contacto">Contacto</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© {new Date().getFullYear()} Portfolio Profesional. Diseñado para ser legible por personas y por sistemas ATS.</p>
+      </div>
+    </footer>
+
+    <style>
+      .site-header {
+        border-bottom: 1px solid var(--color-border);
+        background: var(--color-background);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-4) 0;
+        gap: var(--space-4);
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        text-decoration: none;
+        color: var(--color-text-primary);
+        font-family: var(--font-heading);
+        font-size: var(--text-xl);
+        font-weight: var(--font-bold);
+      }
+
+      .logo-text {
+        letter-spacing: -0.02em;
+      }
+
+      .main-nav .nav-list {
+        display: flex;
+        gap: var(--space-4);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .main-nav a {
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        font-size: var(--text-sm);
+        font-weight: var(--font-medium);
+      }
+
+      .main-nav a:hover {
+        color: var(--color-accent);
+        text-decoration: none;
+      }
+
+      .site-footer {
+        border-top: 1px solid var(--color-border);
+        background: var(--color-surface);
+        padding: var(--space-8) 0;
+        margin-top: var(--space-16);
+      }
+
+      .site-footer p {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: var(--color-text-muted);
+        text-align: center;
+      }
+    </style>
   </body>
 </html>

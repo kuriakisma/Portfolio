@@ -1,10 +1,344 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from '../layouts/Layout.astro';
+import RubikCube from '../components/RubikCube.astro';
+
+const siteTitle = 'Portfolio Profesional — Desarrollo Web';
+const siteDescription = 'Portfolio optimizado para sistemas ATS y reclutamiento basado en IA. Desarrollo con Astro, TypeScript y diseño minimalista.';
 ---
 
-<Layout title="Inicio · Portfolio">
-  <main>
-    <h1>Portfolio Profesional</h1>
-    <p>Sitio optimizado para ATS y reclutamiento basado en IA.</p>
-  </main>
+<Layout title={siteTitle} description={siteDescription}>
+  <!-- 1. Hero / Presentación -->
+  <section id="inicio" class="section" aria-labelledby="hero-titulo">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <span class="hero-kicker">Desarrollador Web · Portfolio ATS</span>
+          <h1 id="hero-titulo">Juan Pérez</h1>
+          <p class="hero-sub">
+            Especialista en interfaces accesibles, rendimiento web y diseño optimizado para sistemas de seguimiento de candidatos (ATS).
+          </p>
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+            <a href="#contacto" class="btn btn-outline">Contactar</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <RubikCube class="hero-cube" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Sobre mí -->
+  <section id="sobre-mi" class="section" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <h2 id="sobre-titulo">Sobre mí</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            Desarrollo productos digitales centrados en la experiencia del usuario y la accesibilidad. Mi enfoque combina código limpio, arquitectura sencilla y optimización para que tanto personas como sistemas de IA puedan entender mi perfil profesional sin ambigüedades.
+          </p>
+          <p>
+            Este portfolio está construido con texto real y semántica HTML5 para maximizar la compatibilidad con ATS, sin depender de imágenes ni animaciones para transmitir información relevante.
+          </p>
+        </div>
+        <div class="about-visual">
+          <RubikCube class="about-cube" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Habilidades técnicas -->
+  <section id="habilidades" class="section" aria-labelledby="habilidades-titulo">
+    <div class="container">
+      <h2 id="habilidades-titulo">Habilidades técnicas</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Lenguajes</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>TypeScript</span><span>Avanzado</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>JavaScript (ES6+)</span><span>Avanzado</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>HTML5 / CSS3</span><span>Experto</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 95%"></div></div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Frameworks y herramientas</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>Astro</span><span>Intermedio</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>React</span><span>Intermedio</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Vitest / Playwright</span><span>Intermedio</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 65%"></div></div>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Metodologías</h3>
+          <div class="skill-item">
+            <div class="skill-label"><span>TDD (Test-Driven Development)</span><span>Intermedio</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Git / GitHub</span><span>Intermedio</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-label"><span>Diseño ATS-friendly</span><span>Experto</span></div>
+            <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Experiencia profesional -->
+  <section id="experiencia" class="section" aria-labelledby="experiencia-titulo">
+    <div class="container">
+      <h2 id="experiencia-titulo">Experiencia profesional</h2>
+      <div class="timeline">
+        <article class="card experience-item">
+          <div class="card-title">Desarrollador Frontend</div>
+          <div class="card-body">
+            <p><strong>Empresa Ejemplo S.A.</strong> — 2023 a la fecha</p>
+            <p>Desarrollo de interfaces web con énfasis en accesibilidad y rendimiento. Colaboro en equipos multidisciplinarios utilizando metodologías ágiles.</p>
+            <p><em>Tecnologías: TypeScript, React, Astro, Vitest.</em></p>
+          </div>
+        </article>
+        <article class="card experience-item">
+          <div class="card-title">Desarrollador Web Junior</div>
+          <div class="card-body">
+            <p><strong>Startup Tecnológica</strong> — 2021 a 2023</p>
+            <p>Mantenimiento y creación de landing pages y portales internos. Implementación de pruebas unitarias y de extremo a extremo.</p>
+            <p><em>Tecnologías: JavaScript, HTML5, CSS3, Git.</em></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Proyectos -->
+  <section id="proyectos" class="section" aria-labelledby="proyectos-titulo">
+    <div class="container">
+      <h2 id="proyectos-titulo">Proyectos destacados</h2>
+      <div class="projects-grid">
+        <article class="card project-card">
+          <div class="card-title">Sistema de gestión de tareas</div>
+          <div class="card-body">
+            <p>Aplicación web para organizar tareas personales y profesionales con filtros, etiquetas y exportación de datos.</p>
+            <p><em>Stack: TypeScript, Astro, Vitest.</em></p>
+            <p><strong>Rol:</strong> Desarrollo completo.</p>
+            <p><strong>Resultado:</strong> Reducción del 30% en el tiempo de organización diaria (simulado).</p>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">Ver código</a>
+            <a href="#" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">Demo en vivo</a>
+          </div>
+        </article>
+        <article class="card project-card">
+          <div class="card-title">Portafolio ATS-friendly</div>
+          <div class="card-body">
+            <p>Este mismo sitio, construido para maximizar la descubribilidad en sistemas de reclutamiento por IA y ATS.</p>
+            <p><em>Stack: Astro, TypeScript, Playwright, diseño minimalista.</em></p>
+            <p><strong>Rol:</strong> Diseño y desarrollo.</p>
+            <p><strong>Resultado:</strong> Estructura semántica válida y lista para indexación.</p>
+          </div>
+          <div class="project-links">
+            <a href="#" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">Ver código</a>
+            <a href="#" class="btn btn-outline" style="padding: var(--space-2) var(--space-4); font-size: var(--text-xs);">Demo en vivo</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Educación -->
+  <section id="educacion" class="section" aria-labelledby="educacion-titulo">
+    <div class="container">
+      <h2 id="educacion-titulo">Educación</h2>
+      <div class="edu-grid">
+        <div class="card">
+          <div class="card-title">Ingeniería en Sistemas Computacionales</div>
+          <div class="card-body">
+            <p>Universidad Ejemplo — 2018 a 2022</p>
+            <p>Enfasis en desarrollo de software y bases de datos.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Certificación en Accesibilidad Web</div>
+          <div class="card-body">
+            <p>Organización Ejemplo — 2023</p>
+            <p>WCAG 2.1, ARIA y diseño inclusivo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Contacto -->
+  <section id="contacto" class="section" aria-labelledby="contacto-titulo">
+    <div class="container">
+      <h2 id="contacto-titulo">Contacto</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>¿Tienes un proyecto en mente? Escríbeme.</p>
+          <ul>
+            <li><strong>Correo:</strong> juan.perez@ejemplo.com</li>
+            <li><strong>LinkedIn:</strong> linkedin.com/in/juanperez</li>
+            <li><strong>GitHub:</strong> github.com/juanperez</li>
+            <li><strong>Ubicación:</strong> Ciudad, País</li>
+          </ul>
+        </div>
+        <div class="contact-form-placeholder card">
+          <div class="card-title">Enviar mensaje</div>
+          <div class="card-body">
+            <p>Formulario de contacto (placeholder). Aquí irá el formulario funcional cuando lo configures.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: center;
+      padding: var(--space-16) 0;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-accent);
+      margin-bottom: var(--space-3);
+    }
+
+    .hero h1 {
+      font-size: var(--text-5xl);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.03em;
+    }
+
+    .hero-sub {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-6);
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      opacity: 0.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .skill-category h3 {
+      font-size: var(--text-lg);
+      margin-bottom: var(--space-4);
+      color: var(--color-text-primary);
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .experience-item {
+      border-left: 4px solid var(--color-accent);
+      padding-left: var(--space-4);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .project-links {
+      margin-top: var(--space-4);
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-6);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+    }
+
+    .contact-info ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .contact-info li {
+      margin-bottom: var(--space-2);
+      display: flex;
+      gap: var(--space-2);
+      align-items: flex-start;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: var(--text-3xl);
+      }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-visual {
+        order: -1;
+        margin-bottom: var(--space-8);
+      }
+    }
+  </style>
 </Layout>
