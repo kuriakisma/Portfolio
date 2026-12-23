@@ -182,3 +182,35 @@ A task is complete only when:
 ## ATS & AI Recruitment Optimization
 
 The portfolio must be designed to maximize professional discoverability and compatibility with modern Applicant Tracking Systems (ATS) and AI-powered recruitment screening tools. Use clear, semantic HTML5, logical heading hierarchies, descriptive section titles, machine-readable content, consistent technical terminology, and structured metadata. Present technical skills, programming languages, frameworks, tools, methodologies, certifications, and project experience using explicit, industry-standard names rather than vague descriptions or decorative skill indicators. Ensure all relevant professional information is available as actual text in the rendered HTML, not exclusively inside images, animations, icons, or canvas elements. Structure project descriptions to communicate technologies used, technical challenges, responsibilities, implementation details, and verifiable outcomes. Optimize metadata, page titles, descriptions, internal navigation, and structured data for search engines and AI-based information retrieval. Maintain accessibility, fast loading, responsive rendering, and a logical document structure. The objective is to make the portfolio easy for both human recruiters and AI systems to parse, understand, index, and accurately associate with relevant technical job requirements, without keyword stuffing, fabricated qualifications, misleading claims, or manipulative SEO practices.
+
+## 12. Habilidades de diseño frontend de Hermes (project-local)
+
+Habilidades instaladas, auditadas y confiables para este repositorio bajo `.hermes/skills/`:
+
+| Habilidad | Origen | Licencia | Archivos |
+|---|---|---|---|
+| `frontend-design` | https://github.com/anthropics/skills | Apache 2.0 (`LICENSE.txt`) | `SKILL.md`, `LICENSE.txt` |
+| `frontend-design-direction` | https://github.com/affaan-m/ecc | MIT | `SKILL.md`, `scripts/check-evidence.js` |
+
+Estado: `hermes skills trust` ejecutado sobre este repositorio; las 2 habilidades de proyecto cargan con precedencia sobre las del perfil en sesiones iniciadas dentro del repo.
+
+Habilidad instalada en el perfil de Hermes pero NO incorporada al repositorio por falta de licencia explícita: `web-design-guidelines` (https://github.com/vercel-labs/agent-skills, vercel-labs). Escáner de habilidades: veredicto SAFE. No se copió a `.hermes/skills/`; la revisión de interfaz se rige por `docs/development/RESPONSIVE_DESIGN.md` y los estándares públicos de W3C y MDN.
+
+Antes de crear cualquier interfaz de usuario, el agente debe:
+
+1. Entender el propósito y la audiencia.
+2. Consultar las Directrices de Marca (`docs/brand/`) y la guía de dirección de diseño.
+3. Establecer una dirección visual coherente.
+4. Definir reglas de tipografía, color, espaciado y layout (`src/config/design.ts`, `src/styles/globals.css`).
+5. Considerar jerarquía, principios de Gestalt, contraste y alineación.
+6. Identificar qué hace distintivo el diseño.
+7. Revisar la propuesta contra patrones genéricos de diseño generado por IA.
+
+No se generan automáticamente: degradados púrpura y blobs decorativos; tarjetas con bordes redondos repetitivas; secciones de héroe sobredimensionadas; animaciones innecesarias; combinaciones de color al azar; composiciones genéricas de landing de SaaS; elementos decorativos sin propósito funcional. Cada decisión de diseño debe justificarse por el contenido del portfolio, su personalidad y sus objetivos profesionales.
+
+## 13. Estándares de diseño responsive y accesibilidad
+
+- Dirección visual: `docs/brand/DESIGN_DIRECTION.md`.
+- Diseño responsive: `docs/development/RESPONSIVE_DESIGN.md` (breakpoints, mobile-first, container queries, validación en 10 viewportes de 320px a 1920px).
+- Objetivo de accesibilidad: WCAG 2.2 AA. No se declara conformidad sin verificación.
+- Todo el contenido profesional como texto real en HTML (compatibilidad con ATS y sistemas de IA).
