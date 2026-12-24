@@ -127,29 +127,35 @@ Do not claim successful validation without evidence.
 ### Configuración centralizada
 La apariencia global del sitio se controla desde un único archivo de configuración:
 
-- `src/config/design.ts` — Tokens de diseño (tipografía, colores, espaciado, radios, sombras, breakpoints).
-- `src/styles/globals.css` — Variables CSS mapeadas desde `design.ts`, reset base, utilidades (`.container`, `.card`, `.btn`, `.skill-bar`) y estilos de layout.
+- `src/config/design.ts` — Tokens de diseño (tipografía, colores, contraste de texto y footer oscuro, espaciado, radios, sombras, breakpoints y contenedor).
+- `src/styles/globals.css` — Variables CSS mapeadas y verificadas contra `design.ts`, reset base, layout de dos columnas con líneas divisorias, estilos de impresión ATS y footer oscuro `#111827`.
 
-Para cambiar la tipografía del sitio, edita `design.ts` (campos `fonts.heading` y `fonts.body`) y sincroniza los mismos valores en las variables CSS `--font-heading` y `--font-body` de `globals.css`. No modifiques estilos dispersos por componentes.
+Para cambiar la tipografía o paleta del sitio, edita `design.ts` y sincroniza los mismos valores en las variables CSS de `globals.css` (verificado por `src/data/portfolio.test.ts`). No modifiques estilos dispersos por componentes.
 
 ### Filosofía de diseño visual
-- Tema minimalista, fondo blanco o bright (colores claros).
-- Espacio en blanco generoso, tipografía sans-serif legible, un solo color de acento.
+- Tema minimalista, fondo blanco (`#ffffff`), un solo color de acento (`#2563eb`) y footer oscuro (`#111827`) como ancla visual de alto contraste al cierre de la página.
+- Espacio en blanco generoso, tipografía sans-serif legible (`Inter` con fallbacks del sistema) y líneas arquitectónicas en lugar de tarjetas redondeadas repetitivas.
 - Sin sombras pesadas, sin degradados complejos, sin skill bars decorativas que dificulten la lectura ATS.
 - Todo el contenido profesional debe estar como texto real en el HTML, no exclusivamente dentro de imágenes, SVG, iconos o canvas.
+- Identidad visual basada en el cubo de Rubik: logo SVG estático resuelto (rojo `#c9272c`, blanco `#f4f1e8`, azul `#2459b5`) en `public/logo.svg` y cubo 3D animado en `src/components/RubiksCube.astro` con carga diferida de Three.js y fallback automático al SVG.
 
 ### Arquitectura de archivos
-- `src/pages/` — páginas del sitio (p. ej. `index.astro`).
-- `src/layouts/` — diseños reutilizables (`Layout.astro` con header, nav, footer y `<slot />`).
-- `src/components/` — componentes de interfaz aislados.
-- `src/styles/` — estilos globales y variables CSS.
-- `public/` — assets estáticos (favicon, logos, imágenes).
-- `tests/` — pruebas end-to-end (Playwright).
+- `src/pages/` — páginas del sitio (`index.astro`).
+- `src/layouts/` — diseños reutilizables (`Layout.astro` con header, nav, `<slot />`, JSON-LD `Person` y footer oscuro).
+- `src/components/` — componentes de interfaz aislados (`RubiksCube.astro`).
+- `src/data/` — datos tipados del portfolio (`portfolio.ts`) y pruebas unitarias (`portfolio.test.ts`).
+- `src/config/` — tokens de diseño (`design.ts`).
+- `src/styles/` — estilos globales, container queries, `@media print` y variables CSS (`globals.css`).
+- `src/three.d.ts` — declaraciones mínimas de tipos para Three.js.
+- `public/` — assets estáticos (`logo.svg`).
+- `tests/` — pruebas end-to-end (Playwright en 10 viewports de `320px` a `1920px`).
 
 ### Estándares ATS y semántica
-- HTML5 semántico: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`.
+- HTML5 semántico: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<address>`, `<footer>`.
+- Metadatos estructurados JSON-LD (`@type: "Person"`) generados desde `src/data/portfolio.ts`.
 - Jerarquía de títulos: un solo `<h1>` por página (hero), `<h2>` en secciones, `<h3>` en subsecciones.
 - Enlaces de navegación con `href` reales y texto descriptivo.
+- Contacto directo mediante `mailto:` y enlaces externos verificables, sin formulario placeholder.
 - Skip link de accesibilidad (`Saltar al contenido principal`).
 
 ### Carpeta descartada

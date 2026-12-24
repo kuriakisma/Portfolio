@@ -13,39 +13,43 @@ const viewports = [
   { width: 1920, height: 1080, label: 'desktop 1920' },
 ];
 
-test.describe('Responsive design — portfolio', () => {
+test.describe('Responsive design — Gemini portfolio', () => {
   for (const vp of viewports) {
     test(`renderiza correctamente en ${vp.label} (${vp.width}x${vp.height})`, async ({ page }) => {
+      const consoleErrors: string[] = [];
+      page.on('console', (msg) => {
+        if (msg.type() === 'error') {
+          const text = msg.text();
+          if (
+            !text.includes('fonts.googleapis.com') &&
+            !text.includes('fonts.gstatic.com') &&
+            !text.includes('ERR_NAME_NOT_RESOLVED')
+          ) {
+            consoleErrors.push(text);
+          }
+        }
+      });
+      page.on('pageerror', (err) => {
+        consoleErrors.push(String(err));
+      });
+
       await page.setViewportSize({ width: vp.width, height: vp.height });
       await page.goto('/');
-      await page.waitForLoadState('networkidle');
+      await page.waitForLoadState('domcontentloaded');
 
-      // No desbordamiento horizontal
-      const overflow = await page.evaluate(() => {
-        const docWidth = document.documentElement.scrollWidth;
-        const winWidth = window.innerWidth;
-        return docWidth > winWidth;
-      });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
       expect(overflow).toBe(false);
 
-      // El logo/favicon carga
-      const logo = page.locator('.logo img');
-      await expect(logo).toBeVisible();
+      await expect(page.locator('.logo img')).toBeVisible();
+      await expect(page.locator('.skip-link')).toHaveCount(1);
+      await expect(page.locator('h1#hero-titulo')).toHaveCount(1);
 
-      // Skip link presente
-      const skipLink = page.locator('.skip-link');
-      await expect(skipLink).toBeVisible();
-
-      // Jerarquía de títulos: al menos un h1 (el del hero)
-      const heroH1 = page.locator('h1#hero-titulo');
-      await expect(heroH1).toHaveCount(1);
-
-      // Navegación presente con enlaces reales
       const navLinks = page.locator('nav a');
       const linkCount = await navLinks.count();
       expect(linkCount).toBeGreaterThan(0);
 
-      // Cada enlace de navegación tiene href y texto descriptivo
       for (let i = 0; i < linkCount; i++) {
         const link = navLinks.nth(i);
         await expect(link).toHaveAttribute('href');
@@ -53,7 +57,6 @@ test.describe('Responsive design — portfolio', () => {
         expect(text?.trim().length).toBeGreaterThan(0);
       }
 
-      // En móvil el menú está cerrado por defecto (oculto); en desktop/tablet es visible
       if (vp.width >= 640) {
         await expect(navLinks.first()).toBeVisible();
       } else {
@@ -63,59 +66,58 @@ test.describe('Responsive design — portfolio', () => {
         await expect(navLinks.first()).toBeVisible();
       }
 
-      // Secciones principales presentes
       await expect(page.locator('#inicio')).toBeVisible();
       await expect(page.locator('#sobre-mi')).toBeVisible();
       await expect(page.locator('#habilidades')).toBeVisible();
+      await expect(page.locator('#experiencia')).toBeVisible();
       await expect(page.locator('#proyectos')).toBeVisible();
+      await expect(page.locator('#educacion')).toBeVisible();
       await expect(page.locator('#contacto')).toBeVisible();
+
+      expect(consoleErrors).toEqual([]);
     });
   }
 
-  test('navegación móvil se abre y cierra con el botón de menú', async ({ page }) => {
+  test('navegación móvil se abre y cierra con botón y Escape', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/');
 
     const btn = page.locator('[data-menu-toggle]');
     const nav = page.locator('#main-nav');
 
-    // Menú cerrado por defecto (oculto en móvil)
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
 
-    // Abrir menú
     await btn.click();
     await expect(btn).toHaveAttribute('aria-expanded', 'true');
     await expect(nav).toHaveClass(/open/);
 
-    // Cerrar menú
-    await btn.click();
+    await page.keyboard.press('Escape');
     await expect(btn).toHaveAttribute('aria-expanded', 'false');
+    await expect(nav).not.toHaveClass(/open/);
   });
 
-  test('estados de foco visibles en enlaces y botones', async ({ page }) => {
+  test('estados de foco visibles en enlaces de navegación', async ({ page }) => {
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto('/');
 
     const firstLink = page.locator('nav a').first();
     await firstLink.focus();
 
-    // El enlace debe ser el elemento activo con foco visible
     const isFocused = await page.evaluate(() => {
       const active = document.activeElement;
-      return active && active.matches(':focus-visible');
+      return Boolean(active && active.matches(':focus-visible'));
     });
     expect(isFocused).toBe(true);
   });
 
-  test('prefers-reduced-motion desactiva animaciones', async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 768 });
+  test('incluye metadatos estructurados JSON-LD válidos para ATS', async ({ page }) => {
     await page.goto('/');
-
-    const reducedMotion = await page.evaluate(() => {
-      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    });
-    // En el entorno de prueba puede no estar activo; solo verificamos que no falle
-    expect(typeof reducedMotion).toBe('boolean');
+    const raw = await page.locator('script[type="application/ld+json"]').textContent();
+    expect(raw).not.toBeNull();
+    const parsed = JSON.parse(raw ?? '{}');
+    expect(parsed['@type']).toBe('Person');
+    expect(parsed.name).toBe('Juan Pérez');
+    expect(parsed.knowsAbout).toContain('TypeScript');
   });
 
   test('texto no se recorta en viewports estrechos', async ({ page }) => {

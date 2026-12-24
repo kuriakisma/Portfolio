@@ -50,6 +50,10 @@ discarded-ideas/
 # Pruebas externas de cubo Rubik (no parte del portfolio)
 tests/rubik/
 
+# Capturas y artefactos temporales
+*.tmp
+*.bak
+
 # Misc
 .cache/
 .parcel-cache/

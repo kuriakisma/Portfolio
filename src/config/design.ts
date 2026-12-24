@@ -1,13 +1,14 @@
 // src/config/design.ts
 // Tokens de diseño del portfolio.
-// Edita aquí para cambiar la apariencia global sin tocar componentes ni páginas.
+// Edita aquí para cambiar la apariencia global y sincroniza src/styles/globals.css.
 
 export const design = {
   // ---------- Tipografía ----------
-  // Cambia 'Inter' por cualquier fuente de Google Fonts o local.
   fonts: {
-    heading: "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    body: "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    heading:
+      "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    body:
+      "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
     mono: "'Source Code Pro', 'SF Mono', Consolas, 'Liberation Mono', monospace",
   },
   fontSizes: {
@@ -28,34 +29,43 @@ export const design = {
     bold: 700,
   },
   lineHeights: {
-    tight: 1.25,
-    normal: 1.5,
-    relaxed: 1.75,
+    tight: 1.15,
+    snug: 1.3,
+    normal: 1.55,
+    relaxed: 1.7,
   },
 
   // ---------- Colores ----------
+  // Contraste verificado contra #ffffff:
+  // textPrimary (#111827): 17.7:1
+  // textSecondary (#4b5563): 7.56:1
+  // textMuted (#596575): 5.86:1 (cumple WCAG 2.2 AA para texto pequeño)
+  // accent (#2563eb): 5.17:1
   colors: {
-    // Fondo y superficie
     background: '#ffffff',
     surface: '#fafafa',
     surfaceAlt: '#f5f5f5',
 
-    // Texto
     textPrimary: '#111827',
     textSecondary: '#4b5563',
-    textMuted: '#9ca3af',
+    textMuted: '#596575',
     textInverse: '#ffffff',
 
-    // Bordes y divisores
     border: '#e5e7eb',
+    borderStrong: '#d1d5db',
     borderFocus: '#2563eb',
 
-    // Acento principal (cambia este color para cambiar el "look" del sitio)
     accent: '#2563eb',
     accentHover: '#1d4ed8',
     accentLight: '#eff6ff',
 
-    // Estados
+    // Footer oscuro (cierre visual de alto contraste)
+    footerBg: '#111827',
+    footerBorder: '#1f2937',
+    footerText: '#f9fafb',
+    footerTextMuted: '#d1d5db',
+    footerFocus: '#60a5fa',
+
     success: '#16a34a',
     warning: '#d97706',
     error: '#dc2626',
@@ -80,17 +90,18 @@ export const design = {
 
   // ---------- Bordes y radios ----------
   radius: {
+    none: '0',
     sm: '0.25rem',
-    md: '0.5rem',
-    lg: '0.75rem',
+    md: '0.375rem',
+    lg: '0.5rem',
     full: '9999px',
   },
 
-  // ---------- Sombras ----------
+  // ---------- Sombras (uso mínimo) ----------
   shadows: {
     sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-    md: '0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)',
-    lg: '0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)',
+    md: '0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
+    lg: '0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06)',
   },
 
   // ---------- Breakpoints ----------
@@ -106,7 +117,7 @@ export const design = {
     sm: '640px',
     md: '768px',
     lg: '1024px',
-    xl: '1280px',
+    xl: '1120px',
     full: '100%',
   },
 } as const;

@@ -1,9 +1,9 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    environment: "happy-dom",
+    environment: 'node',
     globals: true,
-    include: ["src/**/*.{test,spec}.{ts,tsx,astro}"],
+    include: ['src/**/*.{test,spec}.{ts,tsx}'],
   },
 });

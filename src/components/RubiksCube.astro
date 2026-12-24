@@ -2,62 +2,97 @@
 interface Props {
   class?: string;
 }
-const { class: className = "" } = Astro.props;
+
+const { class: className = '' } = Astro.props;
 ---
 
 <div
   id="rubiks-cube"
-  class={className}
-  aria-label="Cubo de Rubik animado"
-  role="img"
-></div>
+  class:list={['rubiks-cube-host', className]}
+  aria-hidden="true"
+>
+  <img
+    src="/logo.svg"
+    alt=""
+    width="100"
+    height="100"
+    class="rubiks-cube-fallback"
+    data-cube-fallback
+  />
+</div>
 
 <script>
-  import * as THREE from "three";
+  type FaceKey = 'U' | 'D' | 'R' | 'L' | 'F' | 'B';
+  type AxisKey = 'x' | 'y' | 'z';
 
-  (function () {
-    const STEP_MS = 2000; // Un giro completo de 90° tarda dos segundos.
-    const SCRAMBLE_LENGTH = 10;
-    const CUBIE_SIZE = 0.94;
-    const SPACING = 1.02;
+  interface FaceSpec {
+    readonly axis: AxisKey;
+    readonly layer: -1 | 1;
+    readonly angle: number;
+  }
 
-    const FACE_INFO = {
-      U: { axis: "y", layer: 1, angle: -Math.PI / 2 },
-      D: { axis: "y", layer: -1, angle: Math.PI / 2 },
-      R: { axis: "x", layer: 1, angle: -Math.PI / 2 },
-      L: { axis: "x", layer: -1, angle: Math.PI / 2 },
-      F: { axis: "z", layer: 1, angle: -Math.PI / 2 },
-      B: { axis: "z", layer: -1, angle: Math.PI / 2 },
+  interface Move {
+    readonly face: FaceKey;
+    readonly turns: -1 | 1;
+  }
+
+  const STEP_MS = 2000;
+  const SCRAMBLE_LENGTH = 10;
+  const CUBIE_SIZE = 0.94;
+  const SPACING = 1.02;
+
+  const FACE_INFO: Record<FaceKey, FaceSpec> = {
+    U: { axis: 'y', layer: 1, angle: -Math.PI / 2 },
+    D: { axis: 'y', layer: -1, angle: Math.PI / 2 },
+    R: { axis: 'x', layer: 1, angle: -Math.PI / 2 },
+    L: { axis: 'x', layer: -1, angle: Math.PI / 2 },
+    F: { axis: 'z', layer: 1, angle: -Math.PI / 2 },
+    B: { axis: 'z', layer: -1, angle: Math.PI / 2 },
+  };
+
+  async function initRubiksCube(): Promise<void> {
+    const host = document.getElementById('rubiks-cube');
+    if (!host || host.dataset.initialized === 'true') return;
+    host.dataset.initialized = 'true';
+
+    const fallback = host.querySelector<HTMLElement>('[data-cube-fallback]');
+
+    const THREE = await import('three');
+
+    let renderer: InstanceType<typeof THREE.WebGLRenderer>;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'low-power',
+      });
+    } catch {
+      // Mantiene el SVG isométrico estático si WebGL no está disponible.
+      return;
+    }
+
+    const plastic = new THREE.Color('#17191c');
+    const faceColors = {
+      right: new THREE.Color('#c9272c'),
+      left: new THREE.Color('#ed7628'),
+      top: new THREE.Color('#f4f1e8'),
+      bottom: new THREE.Color('#e9c92e'),
+      front: new THREE.Color('#23864b'),
+      back: new THREE.Color('#2459b5'),
     };
-
-    const PLASTIC = new THREE.Color("#17191c");
-    const FACE_COLORS = {
-      right: new THREE.Color("#c9272c"),
-      left: new THREE.Color("#ed7628"),
-      top: new THREE.Color("#f4f1e8"),
-      bottom: new THREE.Color("#e9c92e"),
-      front: new THREE.Color("#23864b"),
-      back: new THREE.Color("#2459b5"),
-    };
-
-    const host = document.getElementById("rubiks-cube");
-    if (!host) throw new Error("Contenedor del cubo Rubik no encontrado");
 
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-2.65, 2.65, 2.65, -2.65, 0.1, 50);
     camera.position.set(6, 5.2, 7);
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "low-power",
-    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-    renderer.setSize(host.clientWidth || 320, host.clientHeight || 320);
+    renderer.setSize(host.clientWidth || 96, host.clientHeight || 96);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
+
+    if (fallback) fallback.style.display = 'none';
     host.appendChild(renderer.domElement);
 
     scene.add(new THREE.AmbientLight(0xffffff, 2.0));
@@ -68,8 +103,11 @@ const { class: className = "" } = Astro.props;
     const cubeRoot = new THREE.Group();
     scene.add(cubeRoot);
 
-    const cubies = [];
-    const sharedCubieGeometry = new THREE.BoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE);
+    type ThreeColor = InstanceType<typeof THREE.Color>;
+    type ThreeGroup = InstanceType<typeof THREE.Group>;
+
+    const cubies: ThreeGroup[] = [];
+    const sharedGeometry = new THREE.BoxGeometry(CUBIE_SIZE, CUBIE_SIZE, CUBIE_SIZE);
     const cubeMaterial = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       vertexColors: true,
@@ -77,147 +115,93 @@ const { class: className = "" } = Astro.props;
       metalness: 0,
     });
 
+    const colorForNormal = (
+      x: number,
+      y: number,
+      z: number,
+      nx: number,
+      ny: number,
+      nz: number,
+    ): ThreeColor => {
+      if (nx > 0.5 && x === 1) return faceColors.right;
+      if (nx < -0.5 && x === -1) return faceColors.left;
+      if (ny > 0.5 && y === 1) return faceColors.top;
+      if (ny < -0.5 && y === -1) return faceColors.bottom;
+      if (nz > 0.5 && z === 1) return faceColors.front;
+      if (nz < -0.5 && z === -1) return faceColors.back;
+      return plastic;
+    };
+
     for (let x = -1; x <= 1; x++) {
       for (let y = -1; y <= 1; y++) {
         for (let z = -1; z <= 1; z++) {
           const group = new THREE.Group();
           group.position.set(x * SPACING, y * SPACING, z * SPACING);
 
-          const geometry = sharedCubieGeometry.clone();
+          const geometry = sharedGeometry.clone();
           geometry.clearGroups();
-          const normals = geometry.getAttribute("normal");
-          const colors = [];
-          const colorForNormal = (nx, ny, nz) => {
-            if (nx > 0.5 && x === 1) return FACE_COLORS.right;
-            if (nx < -0.5 && x === -1) return FACE_COLORS.left;
-            if (ny > 0.5 && y === 1) return FACE_COLORS.top;
-            if (ny < -0.5 && y === -1) return FACE_COLORS.bottom;
-            if (nz > 0.5 && z === 1) return FACE_COLORS.front;
-            if (nz < -0.5 && z === -1) return FACE_COLORS.back;
-            return PLASTIC;
-          };
+          const normals = geometry.getAttribute('normal');
+          const colors: number[] = [];
+
           for (let i = 0; i < normals.count; i++) {
             const color = colorForNormal(
+              x,
+              y,
+              z,
               normals.getX(i),
               normals.getY(i),
-              normals.getZ(i)
+              normals.getZ(i),
             );
             colors.push(color.r, color.g, color.b);
           }
-          geometry.setAttribute(
-            "color",
-            new THREE.Float32BufferAttribute(colors, 3)
-          );
 
-          const mesh = new THREE.Mesh(geometry, cubeMaterial);
-          group.add(mesh);
+          geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+          group.add(new THREE.Mesh(geometry, cubeMaterial));
           cubies.push(group);
           cubeRoot.add(group);
         }
       }
     }
 
-    const render = () => renderer.render(scene, camera);
-    render();
+    const render = (): void => {
+      renderer.render(scene, camera);
+    };
 
-    let disposed = false;
     let animationFrame = 0;
-    let currentMove = null;
+    let currentMove: Move | null = null;
     let moveStartedAt = 0;
-    let sequence = [];
+    let sequence: Move[] = [];
     let sequenceIndex = 0;
-    let phase = "solve";
-    let nextMoveAt = performance.now() + 450;
-    let activePivot = null;
-    let activeCubies = [];
-    let activeAxis = "x";
+    let phase: 'solve' | 'scramble' = 'solve';
+    let nextMoveAt = performance.now() + 500;
+    let activePivot: ThreeGroup | null = null;
+    let activeCubies: ThreeGroup[] = [];
+    let activeAxis: AxisKey = 'x';
     let activeAngle = 0;
-    let reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let reducedMotion = motionQuery.matches;
     let pageVisible = !document.hidden;
 
-    function snapCubieTransform(cubie) {
+    const snapCubieTransform = (cubie: ThreeGroup): void => {
       cubie.position.set(
         Math.round(cubie.position.x / SPACING) * SPACING,
         Math.round(cubie.position.y / SPACING) * SPACING,
-        Math.round(cubie.position.z / SPACING) * SPACING
+        Math.round(cubie.position.z / SPACING) * SPACING,
       );
-      const matrix = new THREE.Matrix4().makeRotationFromQuaternion(
-        cubie.quaternion
-      );
-      const e = matrix.elements;
+      const matrix = new THREE.Matrix4().makeRotationFromQuaternion(cubie.quaternion);
+      const elements = matrix.elements;
       for (const index of [0, 1, 2, 4, 5, 6, 8, 9, 10]) {
-        e[index] = Math.round(e[index]);
+        elements[index] = Math.round(elements[index]);
       }
       matrix.setPosition(0, 0, 0);
       cubie.quaternion.setFromRotationMatrix(matrix).normalize();
-    }
-
-    function applyMoveImmediately(move) {
-      const info = FACE_INFO[move.face];
-      const pivot = new THREE.Group();
-      cubeRoot.add(pivot);
-      cubeRoot.updateMatrixWorld(true);
-
-      const selected = cubies.filter((cubie) => {
-        const coordinate = cubie.position[info.axis];
-        return Math.abs(coordinate - info.layer * SPACING) < 0.08;
-      });
-
-      selected.forEach((cubie) => pivot.attach(cubie));
-      pivot.rotation[info.axis] = info.angle * move.turns;
-      pivot.updateMatrixWorld(true);
-      selected.forEach((cubie) => cubeRoot.attach(cubie));
-      cubeRoot.remove(pivot);
-      selected.forEach(snapCubieTransform);
-    }
-
-    const beginMove = (move, now) => {
-      const info = FACE_INFO[move.face];
-      activeAxis = info.axis;
-      activeAngle = info.angle * move.turns;
-      activePivot = new THREE.Group();
-      cubeRoot.add(activePivot);
-      activeCubies = cubies.filter((cubie) => {
-        const coordinate = cubie.position[info.axis];
-        return Math.abs(coordinate - info.layer * SPACING) < 0.08;
-      });
-      activeCubies.forEach((cubie) => activePivot.attach(cubie));
-      currentMove = move;
-      moveStartedAt = now;
     };
 
-    const finishMove = () => {
-      if (!activePivot || !currentMove) return;
-      activePivot.updateMatrixWorld(true);
-      activeCubies.forEach((cubie) => cubeRoot.attach(cubie));
-      cubeRoot.remove(activePivot);
-      activeCubies.forEach(snapCubieTransform);
-      activePivot = null;
-      activeCubies = [];
-      currentMove = null;
-      sequenceIndex++;
-
-      if (sequenceIndex >= sequence.length) {
-        if (phase === "solve") {
-          phase = "scramble";
-          sequence =
-            sequence.length
-              ? inverseMoves(sequence)
-              : randomScramble(SCRAMBLE_LENGTH);
-        } else {
-          phase = "solve";
-          sequence = inverseMoves(sequence);
-        }
-        sequenceIndex = 0;
-      }
-    };
-
-    const randomScramble = (length) => {
-      const faces = Object.keys(FACE_INFO);
-      const result = [];
-      let previous;
+    const randomScramble = (length: number): Move[] => {
+      const faces = Object.keys(FACE_INFO) as FaceKey[];
+      const result: Move[] = [];
+      let previous: FaceKey | undefined;
       while (result.length < length) {
         const face = faces[Math.floor(Math.random() * faces.length)];
         if (face === previous) continue;
@@ -227,23 +211,75 @@ const { class: className = "" } = Astro.props;
       return result;
     };
 
-    const inverseMoves = (moves) =>
+    const inverseMoves = (moves: readonly Move[]): Move[] =>
       [...moves].reverse().map((move) => ({
         face: move.face,
         turns: move.turns === 1 ? -1 : 1,
       }));
 
-    // Aplica el scrambling inicial antes del primer frame visible.
+    const applyMoveImmediately = (move: Move): void => {
+      const info = FACE_INFO[move.face];
+      const pivot = new THREE.Group();
+      cubeRoot.add(pivot);
+      cubeRoot.updateMatrixWorld(true);
+
+      const selected = cubies.filter(
+        (cubie) => Math.abs(cubie.position[info.axis] - info.layer * SPACING) < 0.08,
+      );
+      selected.forEach((cubie) => pivot.attach(cubie));
+      pivot.rotation[info.axis] = info.angle * move.turns;
+      pivot.updateMatrixWorld(true);
+      selected.forEach((cubie) => cubeRoot.attach(cubie));
+      cubeRoot.remove(pivot);
+      selected.forEach(snapCubieTransform);
+    };
+
+    const advanceSequenceIfDone = (): void => {
+      if (sequenceIndex < sequence.length) return;
+      if (phase === 'solve') {
+        phase = 'scramble';
+        sequence = sequence.length ? inverseMoves(sequence) : randomScramble(SCRAMBLE_LENGTH);
+      } else {
+        phase = 'solve';
+        sequence = inverseMoves(sequence);
+      }
+      sequenceIndex = 0;
+    };
+
+    const beginMove = (move: Move, now: number): void => {
+      const info = FACE_INFO[move.face];
+      activeAxis = info.axis;
+      activeAngle = info.angle * move.turns;
+      activePivot = new THREE.Group();
+      cubeRoot.add(activePivot);
+      activeCubies = cubies.filter(
+        (cubie) => Math.abs(cubie.position[info.axis] - info.layer * SPACING) < 0.08,
+      );
+      activeCubies.forEach((cubie) => activePivot?.attach(cubie));
+      currentMove = move;
+      moveStartedAt = now;
+    };
+
+    const finishMove = (): void => {
+      if (!activePivot || !currentMove) return;
+      activePivot.updateMatrixWorld(true);
+      activeCubies.forEach((cubie) => cubeRoot.attach(cubie));
+      cubeRoot.remove(activePivot);
+      activeCubies.forEach(snapCubieTransform);
+      activePivot = null;
+      activeCubies = [];
+      currentMove = null;
+      sequenceIndex++;
+      advanceSequenceIfDone();
+    };
+
     const initialScramble = randomScramble(SCRAMBLE_LENGTH);
     for (const move of initialScramble) applyMoveImmediately(move);
     sequence = inverseMoves(initialScramble);
-    sequenceIndex = 0;
-    phase = "solve";
-    nextMoveAt = performance.now() + 500;
     render();
 
-    const animate = (now) => {
-      if (disposed || !pageVisible) return;
+    const animate = (now: number): void => {
+      if (!pageVisible) return;
 
       if (currentMove && activePivot) {
         const progress = Math.min(1, (now - moveStartedAt) / STEP_MS);
@@ -252,31 +288,17 @@ const { class: className = "" } = Astro.props;
         if (progress >= 1) finishMove();
         render();
       } else if (!reducedMotion && now >= nextMoveAt) {
-        if (sequenceIndex >= sequence.length) {
-          if (phase === "solve") {
-            phase = "scramble";
-            sequence =
-              sequence.length
-                ? inverseMoves(sequence)
-                : randomScramble(SCRAMBLE_LENGTH);
-          } else {
-            phase = "solve";
-            sequence = inverseMoves(sequence);
-          }
-          sequenceIndex = 0;
-        }
+        advanceSequenceIfDone();
         beginMove(sequence[sequenceIndex], now);
         render();
       }
 
       if (currentMove || now < nextMoveAt || !reducedMotion) {
         animationFrame = requestAnimationFrame(animate);
-      } else {
-        render();
       }
     };
 
-    const startAnimation = () => {
+    const startAnimation = (): void => {
       cancelAnimationFrame(animationFrame);
       if (reducedMotion || !pageVisible) {
         render();
@@ -300,36 +322,44 @@ const { class: className = "" } = Astro.props;
     });
     resizeObserver.observe(host);
 
-    const onVisibility = () => {
+    const onVisibility = (): void => {
       pageVisible = !document.hidden;
       if (pageVisible) startAnimation();
       else cancelAnimationFrame(animationFrame);
     };
-    const onMotionPreference = (event) => {
+
+    const onMotionPreference = (event: MediaQueryListEvent): void => {
       reducedMotion = event.matches;
       if (reducedMotion) cancelAnimationFrame(animationFrame);
       else startAnimation();
     };
 
-    document.addEventListener("visibilitychange", onVisibility);
-    const motionQuery = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-    motionQuery.addEventListener("change", onMotionPreference);
+    document.addEventListener('visibilitychange', onVisibility);
+    motionQuery.addEventListener('change', onMotionPreference);
 
     if (!reducedMotion) startAnimation();
-  })();
+  }
+
+  initRubiksCube();
 </script>
 
 <style>
-  #rubiks-cube {
+  .rubiks-cube-host {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .rubiks-cube-fallback {
+    width: 100%;
+    height: 100%;
     display: block;
   }
 
-  #rubiks-cube canvas {
+  .rubiks-cube-host :global(canvas) {
     display: block;
     width: 100%;
     height: 100%;
