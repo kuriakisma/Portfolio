@@ -31,6 +31,7 @@ export interface ExperienceItem {
 export interface ProjectItem {
   readonly title: string;
   readonly description: string;
+  readonly image?: string;
   readonly stack: readonly string[];
   readonly role: string;
   readonly outcome: string;
@@ -53,6 +54,11 @@ export interface ContactChannel {
   readonly href?: string;
 }
 
+export interface AboutInterest {
+  readonly title: string;
+  readonly description: string;
+}
+
 export interface PortfolioData {
   readonly siteTitle: string;
   readonly siteDescription: string;
@@ -63,6 +69,8 @@ export interface PortfolioData {
   readonly heroFacts: readonly HeroFact[];
   readonly navigation: readonly NavItem[];
   readonly aboutParagraphs: readonly string[];
+  readonly aboutMoreLabel: string;
+  readonly aboutInterests: readonly AboutInterest[];
   readonly skills: readonly SkillCategory[];
   readonly experience: readonly ExperienceItem[];
   readonly projects: readonly ProjectItem[];
@@ -101,6 +109,29 @@ export const portfolio: PortfolioData = {
   aboutParagraphs: [
     'Desarrollo productos digitales centrados en la experiencia del usuario y la accesibilidad. Mi enfoque combina código limpio, arquitectura sencilla y optimización para que tanto personas como sistemas de IA puedan entender mi perfil profesional sin ambigüedades.',
     'Este portfolio está construido con texto real y semántica HTML5 para maximizar la compatibilidad con ATS, sin depender de imágenes ni animaciones para transmitir información relevante.',
+  ],
+  aboutMoreLabel: 'Más información sobre mí',
+  aboutInterests: [
+    {
+      title: 'Software simple, cuidado al detalle',
+      description:
+        'Me motiva diseñar soluciones sencillas y precisas para problemas concretos. Creo que los pequeños detalles marcan la diferencia: código claro, decisiones justificadas y una experiencia fluida para quien la utiliza.',
+    },
+    {
+      title: 'Hardware, rendimiento y segunda vida',
+      description:
+        'Reparo, actualizo y ajusto ordenadores buscando exprimir al máximo cada componente. También modifico hardware y software para reutilizar equipos antiguos, alargar su vida útil y reducir el impacto ambiental.',
+    },
+    {
+      title: 'Ingeniería inversa y mejora continua',
+      description:
+        'Disfruto analizando sistemas por dentro para entender cómo funcionan realmente. Desarmar una idea o herramienta existente es la base para detectar mejoras y construir alternativas más sólidas y eficientes.',
+    },
+    {
+      title: 'Cubos de Rubik, puzles y videojuegos',
+      description:
+        'Resolver cubos de Rubik, acertijos lógicos, puzles y videojuegos forma parte de mi día a día. Cada reto me permite entrenar el pensamiento estructurado, la paciencia y la búsqueda de estrategias creativas.',
+    },
   ],
   skills: [
     {
@@ -165,6 +196,38 @@ export const portfolio: PortfolioData = {
       stack: ['Astro', 'TypeScript', 'Playwright', 'Diseño minimalista'],
       role: 'Diseño y desarrollo.',
       outcome: 'Estructura semántica válida y lista para indexación.',
+    },
+    {
+      title: 'Proyecto de ejemplo 3',
+      description:
+        'Panel ligero de seguimiento técnico con métricas claras, navegación accesible y diseño responsive.',
+      stack: ['TypeScript', 'React', 'CSS3'],
+      role: 'Frontend.',
+      outcome: 'Ejemplo pendiente de reemplazar con caso real.',
+    },
+    {
+      title: 'Proyecto de ejemplo 4',
+      description:
+        'Herramienta web para documentar procesos internos con búsqueda rápida y estructura semántica limpia.',
+      stack: ['Astro', 'HTML5', 'Playwright'],
+      role: 'Diseño y desarrollo.',
+      outcome: 'Ejemplo pendiente de reemplazar con caso real.',
+    },
+    {
+      title: 'Proyecto de ejemplo 5',
+      description:
+        'Aplicación de utilidades para analizar rendimiento web, contraste de color y calidad de marcado.',
+      stack: ['JavaScript', 'CSS3', 'Vitest'],
+      role: 'Desarrollo completo.',
+      outcome: 'Ejemplo pendiente de reemplazar con caso real.',
+    },
+    {
+      title: 'Proyecto de ejemplo 6',
+      description:
+        'Catálogo modular de componentes reutilizables enfocado en accesibilidad de teclado y mantenimiento.',
+      stack: ['TypeScript', 'React', 'ARIA'],
+      role: 'Arquitectura UI.',
+      outcome: 'Ejemplo pendiente de reemplazar con caso real.',
     },
   ],
   education: [

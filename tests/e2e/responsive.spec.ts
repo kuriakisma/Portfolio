@@ -120,6 +120,42 @@ test.describe('Responsive design — Gemini portfolio', () => {
     expect(parsed.knowsAbout).toContain('TypeScript');
   });
 
+  test('desplegable de Sobre mí responde a hover, click y Escape', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+
+    const wrapper = page.locator('[data-about-expand]');
+    const trigger = page.locator('[data-about-toggle]');
+    const panel = page.locator('[data-about-panel]');
+
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    await expect(wrapper).toHaveAttribute('data-open', 'false');
+
+    // Abrir al pasar el ratón por encima
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await expect(panel).toBeVisible();
+
+    // Plegar con click aunque el ratón siga encima
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Volver a desplegar con click
+    await trigger.click();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+
+    // Cerrar con Escape
+    await page.keyboard.press('Escape');
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    // Reabrir con hover y cerrar al quitar el ratón
+    await page.mouse.move(10, 10);
+    await trigger.hover();
+    await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    await page.mouse.move(10, 10);
+    await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('texto no se recorta en viewports estrechos', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 568 });
     await page.goto('/');

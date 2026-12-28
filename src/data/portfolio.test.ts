@@ -9,6 +9,12 @@ describe('portfolio data', () => {
     expect(portfolio.name.trim().length).toBeGreaterThan(0);
     expect(portfolio.role.trim().length).toBeGreaterThan(0);
     expect(portfolio.aboutParagraphs.length).toBeGreaterThan(0);
+    expect(portfolio.aboutMoreLabel.trim().length).toBeGreaterThan(0);
+    expect(portfolio.aboutInterests).toHaveLength(4);
+    for (const interest of portfolio.aboutInterests) {
+      expect(interest.title.trim().length).toBeGreaterThan(0);
+      expect(interest.description.trim().length).toBeGreaterThan(0);
+    }
     expect(portfolio.skills.length).toBe(3);
     expect(portfolio.experience.length).toBeGreaterThan(0);
     expect(portfolio.projects.length).toBeGreaterThan(0);

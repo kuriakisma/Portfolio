@@ -23,7 +23,8 @@ const currentYear = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#09111d" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -35,9 +36,18 @@ const currentYear = new Date().getFullYear();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
     />
     <script type="application/ld+json" set:html={personJsonLd} />
+    <script is:inline>
+      try {
+        if (window.localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch {
+        // Ignorar si localStorage no está disponible.
+      }
+    </script>
   </head>
   <body>
     <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
@@ -50,30 +60,71 @@ const currentYear = new Date().getFullYear();
             <span class="logo-text">{portfolio.brandLabel}</span>
           </a>
 
-          <button
-            type="button"
-            data-menu-toggle
-            aria-expanded="false"
-            aria-controls="main-nav"
-            aria-label="Abrir menú de navegación"
-            class="menu-toggle"
-          >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.75"
-              stroke-linecap="round"
-              aria-hidden="true"
+          <div class="header-controls">
+            <button
+              type="button"
+              class="theme-switch"
+              role="switch"
+              aria-checked="false"
+              aria-label="Cambiar a modo oscuro"
+              data-theme-toggle
             >
-              <line x1="4" y1="7" x2="20" y2="7" />
-              <line x1="4" y1="12" x2="20" y2="12" />
-              <line x1="4" y1="17" x2="20" y2="17" />
-            </svg>
-            <span>Menú</span>
-          </button>
+              <span class="theme-switch-icon theme-switch-sun" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                >
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+              </span>
+              <span class="theme-switch-icon theme-switch-moon" aria-hidden="true">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+              </span>
+              <span class="theme-switch-thumb" aria-hidden="true"></span>
+            </button>
+
+            <button
+              type="button"
+              data-menu-toggle
+              aria-expanded="false"
+              aria-controls="main-nav"
+              aria-label="Abrir menú de navegación"
+              class="menu-toggle"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+              </svg>
+              <span>Menú</span>
+            </button>
+          </div>
 
           <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
             <ul class="nav-list">
@@ -151,6 +202,37 @@ const currentYear = new Date().getFullYear();
           if (event.key === 'Escape' && nav.classList.contains('open')) {
             setOpen(false);
             toggle.focus();
+          }
+        });
+      }
+
+      // Switch modo claro (Azul Grafito) / modo oscuro (Azul Nocturno)
+      const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      const themeStorageKey = 'portfolio-theme';
+
+      if (themeToggle) {
+        const applyTheme = (dark: boolean): void => {
+          if (dark) {
+            document.documentElement.dataset.theme = 'dark';
+          } else {
+            delete document.documentElement.dataset.theme;
+          }
+          themeToggle.setAttribute('aria-checked', String(dark));
+          themeToggle.setAttribute(
+            'aria-label',
+            dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro',
+          );
+        };
+
+        applyTheme(document.documentElement.dataset.theme === 'dark');
+
+        themeToggle.addEventListener('click', () => {
+          const nextDark = document.documentElement.dataset.theme !== 'dark';
+          applyTheme(nextDark);
+          try {
+            window.localStorage.setItem(themeStorageKey, nextDark ? 'dark' : 'light');
+          } catch {
+            // Ignorar si localStorage no está disponible.
           }
         });
       }

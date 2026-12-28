@@ -1,15 +1,15 @@
 // src/config/design.ts
-// Tokens de diseño del portfolio.
+// Tokens de diseño del portfolio — Dirección modular futurista.
 // Edita aquí para cambiar la apariencia global y sincroniza src/styles/globals.css.
 
 export const design = {
   // ---------- Tipografía ----------
   fonts: {
     heading:
-      "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+      "'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     body:
-      "'Inter', 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
-    mono: "'Source Code Pro', 'SF Mono', Consolas, 'Liberation Mono', monospace",
+      "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+    mono: "'JetBrains Mono', 'SF Mono', Consolas, 'Liberation Mono', monospace",
   },
   fontSizes: {
     xs: '0.75rem',
@@ -29,42 +29,54 @@ export const design = {
     bold: 700,
   },
   lineHeights: {
-    tight: 1.15,
+    tight: 1.12,
     snug: 1.3,
     normal: 1.55,
-    relaxed: 1.7,
+    relaxed: 1.68,
   },
 
   // ---------- Colores ----------
-  // Contraste verificado contra #ffffff:
-  // textPrimary (#111827): 17.7:1
-  // textSecondary (#4b5563): 7.56:1
-  // textMuted (#596575): 5.86:1 (cumple WCAG 2.2 AA para texto pequeño)
-  // accent (#2563eb): 5.17:1
+  // Paleta base (Modo claro por defecto): Azul Grafito (Alto Contraste)
+  // Modo oscuro alternativo: Azul Nocturno (#0d1624 / #132033) definido en globals.css
+  // Contraste verificado WCAG 2.2 AA sobre #eaeff5 / #ffffff:
+  //   textPrimary (#0b1220):   16.19:1 / 18.72:1
+  //   textSecondary (#263547): 10.78:1 / 12.48:1
+  //   textMuted (#3e5066):      7.14:1 /  8.26:1
+  //   accent (#1c456b):         8.60:1 /  9.94:1
+  //   footerText (#f1f6f6) sobre footerBg (#09111d): 17.5+:1
+  //   footerFocus (#7cd1c7) sobre footerBg (#09111d): 10.64:1
   colors: {
-    background: '#ffffff',
-    surface: '#fafafa',
-    surfaceAlt: '#f5f5f5',
+    background: '#eaeff5',
+    surface: '#ffffff',
+    surfaceAlt: '#dde5ef',
 
-    textPrimary: '#111827',
-    textSecondary: '#4b5563',
-    textMuted: '#596575',
+    textPrimary: '#0b1220',
+    textSecondary: '#263547',
+    textMuted: '#3e5066',
     textInverse: '#ffffff',
 
-    border: '#e5e7eb',
-    borderStrong: '#d1d5db',
-    borderFocus: '#2563eb',
+    border: '#b8c6d8',
+    borderStrong: '#8fa3bd',
+    borderFocus: '#1c456b',
 
-    accent: '#2563eb',
-    accentHover: '#1d4ed8',
-    accentLight: '#eff6ff',
+    // Paleta firma (5 tonos exactos solicitados)
+    mint: '#90d9c0',
+    turquoise: '#7cd1c7',
+    aqua: '#65c3ca',
+    blueDeep: '#4e9fc2',
+    blueDark: '#427cad',
 
-    // Footer oscuro (cierre visual de alto contraste)
-    footerBg: '#111827',
-    footerBorder: '#1f2937',
-    footerText: '#f9fafb',
-    footerTextMuted: '#d1d5db',
-    footerFocus: '#60a5fa',
+    // Acento accesible para enlaces, texto y estados activos (derivado de #427cad)
+    accent: '#1c456b',
+    accentHover: '#13324f',
+    accentLight: '#dde7f1',
+
+    // Footer oscuro (cierre visual de alto contraste en azul pizarra)
+    footerBg: '#09111d',
+    footerBorder: '#18273e',
+    footerText: '#f1f6f6',
+    footerTextMuted: '#b6c7cc',
+    footerFocus: '#7cd1c7',
 
     success: '#16a34a',
     warning: '#d97706',
@@ -88,20 +100,20 @@ export const design = {
     24: '6rem',
   },
 
-  // ---------- Bordes y radios ----------
+  // ---------- Bordes y radios (geometría precisa y contenida) ----------
   radius: {
     none: '0',
-    sm: '0.25rem',
-    md: '0.375rem',
-    lg: '0.5rem',
+    sm: '2px',
+    md: '3px',
+    lg: '4px',
     full: '9999px',
   },
 
-  // ---------- Sombras (uso mínimo) ----------
+  // ---------- Sombras (profundidad sutil de capas) ----------
   shadows: {
-    sm: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
-    md: '0 4px 6px -1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
-    lg: '0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.06)',
+    sm: '0 1px 2px 0 rgb(16 26 36 / 0.05)',
+    md: '0 6px 18px -6px rgb(16 26 36 / 0.10), 0 2px 4px -2px rgb(16 26 36 / 0.05)',
+    lg: '0 14px 30px -10px rgb(16 26 36 / 0.12), 0 4px 10px -4px rgb(16 26 36 / 0.06)',
   },
 
   // ---------- Breakpoints ----------
