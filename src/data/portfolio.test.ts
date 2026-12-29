@@ -22,17 +22,28 @@ describe('portfolio data', () => {
     expect(portfolio.email).toContain('@');
   });
 
-  it('generates valid schema.org Person JSON-LD including all skills', () => {
-    const jsonLd = buildPersonJsonLd(portfolio);
+  it('generates valid schema.org Person JSON-LD including atomic skills and context', () => {
+    const jsonLd = buildPersonJsonLd(portfolio, 'https://kuriakisma.github.io/Portfolio/');
     const totalSkills = portfolio.skills.reduce((sum, group) => sum + group.items.length, 0);
 
     expect(jsonLd['@context']).toBe('https://schema.org');
     expect(jsonLd['@type']).toBe('Person');
     expect(jsonLd.name).toBe(portfolio.name);
+    expect(jsonLd.url).toBe('https://kuriakisma.github.io/Portfolio/');
     expect(jsonLd.email).toBe(`mailto:${portfolio.email}`);
+    expect(jsonLd.address['@type']).toBe('PostalAddress');
+    expect(jsonLd.address.name).toBe(portfolio.location);
+    expect(jsonLd.alumniOf.length).toBe(portfolio.education.length);
+    expect(jsonLd.worksFor?.name).toBe(portfolio.experience[0].company);
     expect(jsonLd.knowsAbout).toHaveLength(totalSkills);
+    expect(jsonLd.knowsAbout.every((skill) => !skill.includes(' / '))).toBe(true);
     expect(jsonLd.knowsAbout).toContain('TypeScript');
-    expect(jsonLd.knowsAbout).toContain('Astro');
+    expect(jsonLd.knowsAbout).toContain('HTML5');
+    expect(jsonLd.knowsAbout).toContain('CSS3');
+    expect(jsonLd.knowsAbout).toContain('Vitest');
+    expect(jsonLd.knowsAbout).toContain('Playwright');
+    expect(jsonLd.knowsAbout).toContain('Git');
+    expect(jsonLd.knowsAbout).toContain('GitHub');
   });
 
   it('keeps core colors and fonts synchronized between design.ts and globals.css', () => {

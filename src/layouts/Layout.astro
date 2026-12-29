@@ -13,7 +13,7 @@ const {
 } = Astro.props;
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const personJsonLd = JSON.stringify(buildPersonJsonLd(portfolio));
+const personJsonLd = JSON.stringify(buildPersonJsonLd(portfolio, canonicalUrl));
 const currentYear = new Date().getFullYear();
 ---
 
@@ -29,6 +29,7 @@ const currentYear = new Date().getFullYear();
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="es_ES" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />

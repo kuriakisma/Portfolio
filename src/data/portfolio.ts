@@ -139,7 +139,8 @@ export const portfolio: PortfolioData = {
       items: [
         { name: 'TypeScript', level: 'Avanzado' },
         { name: 'JavaScript (ES6+)', level: 'Avanzado' },
-        { name: 'HTML5 / CSS3', level: 'Experto' },
+        { name: 'HTML5', level: 'Experto' },
+        { name: 'CSS3', level: 'Experto' },
       ],
     },
     {
@@ -147,18 +148,21 @@ export const portfolio: PortfolioData = {
       items: [
         { name: 'Astro', level: 'Intermedio' },
         { name: 'React', level: 'Intermedio' },
-        { name: 'Vitest / Playwright', level: 'Intermedio' },
+        { name: 'Vitest', level: 'Intermedio' },
+        { name: 'Playwright', level: 'Intermedio' },
       ],
     },
     {
       title: 'Metodologías',
       items: [
         { name: 'TDD (Test-Driven Development)', level: 'Intermedio' },
-        { name: 'Git / GitHub', level: 'Intermedio' },
+        { name: 'Git', level: 'Intermedio' },
+        { name: 'GitHub', level: 'Intermedio' },
         { name: 'Diseño ATS-friendly', level: 'Experto' },
       ],
     },
   ],
+  // Al reemplazar datos reales, usa formato ISO YYYY-MM en startDate/endDate cuando sea posible.
   experience: [
     {
       role: 'Desarrollador Frontend',
@@ -272,32 +276,70 @@ export const portfolio: PortfolioData = {
     },
   ],
   sameAs: ['https://linkedin.com/in/juanperez', 'https://github.com/juanperez'],
-  footerNote: 'Diseñado para ser legible por personas y por sistemas ATS.',
+  footerNote: 'Portfolio profesional — código limpio, accesibilidad y rendimiento web.',
 };
+
+export interface PostalAddressJsonLd {
+  readonly '@type': 'PostalAddress';
+  readonly name: string;
+}
+
+export interface OrganizationJsonLd {
+  readonly '@type': 'Organization';
+  readonly name: string;
+}
+
+export interface EducationalOrganizationJsonLd {
+  readonly '@type': 'EducationalOrganization';
+  readonly name: string;
+}
 
 export interface PersonJsonLd {
   readonly '@context': 'https://schema.org';
   readonly '@type': 'Person';
   readonly name: string;
+  readonly url?: string;
   readonly jobTitle: string;
   readonly description: string;
   readonly email: string;
+  readonly address: PostalAddressJsonLd;
+  readonly worksFor?: OrganizationJsonLd;
+  readonly alumniOf: readonly EducationalOrganizationJsonLd[];
   readonly knowsAbout: readonly string[];
   readonly sameAs: readonly string[];
 }
 
-export function buildPersonJsonLd(data: PortfolioData): PersonJsonLd {
+export function buildPersonJsonLd(data: PortfolioData, url?: string): PersonJsonLd {
   const knowsAbout = data.skills.flatMap((category) =>
     category.items.map((item) => item.name),
   );
+  const currentJob = data.experience.find((job) => !job.endDate);
+  const alumniOf: EducationalOrganizationJsonLd[] = data.education.map((item) => ({
+    '@type': 'EducationalOrganization',
+    name: item.institution,
+  }));
 
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: data.name,
+    ...(url ? { url } : {}),
     jobTitle: data.role,
     description: data.heroSummary,
     email: `mailto:${data.email}`,
+    address: {
+      '@type': 'PostalAddress',
+      name: data.location,
+    },
+    ...(currentJob
+      ? {
+          worksFor: {
+            '@type': 'Organization',
+            name: currentJob.company,
+          },
+        }
+      : {}),
+    alumniOf,
     knowsAbout,
     sameAs: data.sameAs,
   };

@@ -330,16 +330,565 @@ li {
   border-top: 1px solid var(--color-border);
 }
 
-/* Pequeño nodo modular alineado en el eje central sobre la línea divisoria */
-.section-ruled::before {
-  content: '';
+/* Separadores arquitectónicos dinámicos inspirados en el cubo de Rubik */
+.section-divider {
   position: absolute;
   top: -1px;
   left: 0;
-  width: 84px;
-  height: 3px;
-  background: var(--section-accent, var(--color-blue-dark));
+  right: 0;
+  height: 1px;
   pointer-events: none;
+  z-index: 2;
+}
+
+.section-divider-inner {
+  width: 100%;
+  max-width: var(--container-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .section-divider-inner {
+    padding: 0 var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-divider-inner {
+    padding: 0 var(--space-8);
+  }
+}
+
+.divider-cluster {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  margin-left: -8px;
+  background: var(--color-background);
+  flex-shrink: 0;
+}
+
+.d-tile {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 1px;
+  flex-shrink: 0;
+  will-change: transform, opacity;
+}
+
+.d-tile--1 {
+  background: var(--facet-1, var(--accent-slot-1));
+}
+
+.d-tile--2 {
+  background: var(--facet-2, var(--accent-slot-2));
+}
+
+.d-tile--3 {
+  background: var(--facet-3, var(--accent-slot-3));
+}
+
+.divider-rail {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.divider-runner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--section-accent, var(--color-blue-deep)) 45%,
+    var(--color-aqua) 80%,
+    transparent
+  );
+  opacity: 0.85;
+  animation: divider-sweep 8.5s var(--ease-modular) infinite;
+}
+
+.divider-runner--slow {
+  width: 88px;
+  animation-duration: 10.5s;
+  animation-delay: -2.2s;
+}
+
+.divider-runner--reverse {
+  animation-direction: reverse;
+  animation-duration: 9.5s;
+  animation-delay: -1.4s;
+}
+
+.divider-flank {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 0 8px;
+  background: var(--color-background);
+  flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+  .divider-flank {
+    display: inline-flex;
+  }
+}
+
+.d-mini {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--color-border-strong);
+}
+
+.d-mini--accent {
+  background: var(--section-accent, var(--color-blue-deep));
+}
+
+.d-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-border-strong);
+}
+
+/* 1. Sobre mí — ensamblaje lateral de facetas */
+.divider-cluster--assemble .d-tile--1 {
+  animation: rubik-slide-left 7s var(--ease-modular) infinite;
+}
+
+.divider-cluster--assemble .d-tile--3 {
+  animation: rubik-slide-right 7s var(--ease-modular) infinite;
+}
+
+/* 2. Habilidades — calibración vertical escalonada + micro-matriz 2x2 */
+.divider-cluster--matrix .d-tile {
+  animation: rubik-calibrate 6.8s var(--ease-modular) infinite;
+}
+
+.divider-cluster--matrix .d-tile--2 {
+  animation-delay: 0.28s;
+}
+
+.divider-cluster--matrix .d-tile--3 {
+  animation-delay: 0.56s;
+}
+
+.divider-flank--grid {
+  display: none;
+  grid-template-columns: repeat(2, 5px);
+  gap: 2px;
+}
+
+@media (min-width: 640px) {
+  .divider-flank--grid {
+    display: inline-grid;
+  }
+}
+
+.divider-flank--grid .d-mini {
+  animation: rubik-pulse-quiet 5.2s ease-in-out infinite;
+}
+
+.divider-flank--grid .d-mini:nth-child(2) {
+  background: var(--accent-slot-2);
+  animation-delay: 0.6s;
+}
+
+.divider-flank--grid .d-mini:nth-child(3) {
+  background: var(--accent-slot-3);
+  animation-delay: 1.2s;
+}
+
+.divider-flank--grid .d-mini:nth-child(4) {
+  animation-delay: 1.8s;
+}
+
+/* 3. Experiencia — progresión en línea temporal con marcas */
+.divider-cluster--timeline .d-tile {
+  animation: rubik-step-forward 8s var(--ease-modular) infinite;
+}
+
+.divider-cluster--timeline .d-tile--2 {
+  animation-delay: 0.14s;
+}
+
+.divider-cluster--timeline .d-tile--3 {
+  animation-delay: 0.28s;
+}
+
+.divider-rail--ticks {
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.d-tick {
+  display: block;
+  width: 1px;
+  height: 10px;
+  background: var(--section-accent, var(--color-blue-deep));
+  opacity: 0.35;
+  transform-origin: center;
+  animation: rubik-tick-wave 6.4s var(--ease-modular) infinite;
+}
+
+.d-tick--2 {
+  animation-delay: 0.8s;
+}
+
+.d-tick--3 {
+  animation-delay: 1.6s;
+}
+
+.d-tick--4 {
+  animation-delay: 2.4s;
+}
+
+.divider-flank--dash .d-mini {
+  background: var(--accent-slot-2);
+  animation: rubik-pulse-quiet 4.8s ease-in-out infinite;
+}
+
+/* 4. Proyectos — mini cuadrícula 3x2 con cuarto de giro de 90° */
+.divider-cluster--grid3x2 {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 6px);
+  grid-template-rows: repeat(2, 6px);
+  gap: 2px;
+  padding: 0 9px;
+  margin-left: -9px;
+}
+
+.d-cell {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+}
+
+.d-cell--1 {
+  background: var(--accent-slot-1);
+}
+
+.d-cell--2 {
+  background: var(--accent-slot-2);
+}
+
+.d-cell--3 {
+  background: var(--color-aqua);
+}
+
+.d-cell--4 {
+  background: var(--accent-slot-3);
+  animation: rubik-pulse-quiet 5.8s ease-in-out infinite;
+}
+
+.d-cell--5 {
+  background: var(--color-border-strong);
+}
+
+.d-cell--6 {
+  background: var(--accent-slot-2);
+}
+
+.d-cell--turn {
+  animation: rubik-quarter-turn 8s var(--ease-modular) infinite;
+  transform-origin: center;
+}
+
+/* 5. Educación — capas escalonadas ascendentes */
+.divider-cluster--steps {
+  align-items: flex-end;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+
+.divider-cluster--steps .d-tile--1 {
+  height: 6px;
+  animation: rubik-step-rise 7.2s var(--ease-modular) infinite;
+}
+
+.divider-cluster--steps .d-tile--2 {
+  height: 9px;
+  animation: rubik-step-rise 7.2s var(--ease-modular) infinite;
+  animation-delay: 0.3s;
+}
+
+.divider-cluster--steps .d-tile--3 {
+  height: 12px;
+  animation: rubik-step-rise 7.2s var(--ease-modular) infinite;
+  animation-delay: 0.6s;
+}
+
+.divider-flank--double {
+  flex-direction: column;
+  gap: 3px;
+}
+
+.divider-flank--double .d-bar:first-child {
+  width: 14px;
+  background: var(--accent-slot-2);
+}
+
+/* 6. Contacto — señal simétrica convergente */
+.divider-rail--split {
+  position: relative;
+}
+
+.divider-cluster--beacon {
+  margin-left: 0;
+  padding: 0 10px;
+  gap: 5px;
+}
+
+.d-bracket {
+  display: block;
+  width: 5px;
+  height: 7px;
+  border-top: 1px solid var(--accent-slot-2);
+  border-bottom: 1px solid var(--accent-slot-2);
+}
+
+.d-bracket--left {
+  border-left: 1px solid var(--accent-slot-2);
+  animation: rubik-nudge-right 6.2s var(--ease-modular) infinite;
+}
+
+.d-bracket--right {
+  border-right: 1px solid var(--accent-slot-2);
+  animation: rubik-nudge-left 6.2s var(--ease-modular) infinite;
+}
+
+.d-tile--pulse {
+  animation: rubik-beacon 4.6s ease-in-out infinite;
+}
+
+.divider-runner--converge-left {
+  left: auto;
+  right: 0;
+  animation: divider-converge-left 7s var(--ease-modular) infinite;
+}
+
+.divider-runner--converge-right {
+  animation: divider-converge-right 7s var(--ease-modular) infinite;
+}
+
+@keyframes divider-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15%,
+  75% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(900%);
+    opacity: 0;
+  }
+}
+
+@keyframes divider-converge-left {
+  0% {
+    transform: translateX(-380%);
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes divider-converge-right {
+  0% {
+    transform: translateX(380%);
+    opacity: 0;
+  }
+  25%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes rubik-slide-left {
+  0%,
+  16%,
+  84%,
+  100% {
+    transform: translateX(0);
+  }
+  38%,
+  62% {
+    transform: translateX(-3.5px);
+  }
+}
+
+@keyframes rubik-slide-right {
+  0%,
+  16%,
+  84%,
+  100% {
+    transform: translateX(0);
+  }
+  38%,
+  62% {
+    transform: translateX(3.5px);
+  }
+}
+
+@keyframes rubik-calibrate {
+  0%,
+  20%,
+  100% {
+    transform: translateY(0);
+  }
+  36% {
+    transform: translateY(-2.5px);
+  }
+  52% {
+    transform: translateY(2px);
+  }
+  68% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes rubik-step-forward {
+  0%,
+  24%,
+  100% {
+    transform: translateX(0);
+  }
+  42%,
+  64% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes rubik-tick-wave {
+  0%,
+  18%,
+  100% {
+    transform: scaleY(0.8);
+    opacity: 0.32;
+  }
+  32% {
+    transform: scaleY(1.45);
+    opacity: 1;
+  }
+  48% {
+    transform: scaleY(0.8);
+    opacity: 0.32;
+  }
+}
+
+@keyframes rubik-quarter-turn {
+  0%,
+  18% {
+    transform: rotate(0deg);
+  }
+  25%,
+  43% {
+    transform: rotate(90deg);
+  }
+  50%,
+  68% {
+    transform: rotate(180deg);
+  }
+  75%,
+  93% {
+    transform: rotate(270deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rubik-step-rise {
+  0%,
+  25%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  45%,
+  60% {
+    transform: translateY(-3px);
+    opacity: 0.72;
+  }
+}
+
+@keyframes rubik-nudge-right {
+  0%,
+  22%,
+  78%,
+  100% {
+    transform: translateX(0);
+  }
+  46%,
+  56% {
+    transform: translateX(2.5px);
+  }
+}
+
+@keyframes rubik-nudge-left {
+  0%,
+  22%,
+  78%,
+  100% {
+    transform: translateX(0);
+  }
+  46%,
+  56% {
+    transform: translateX(-2.5px);
+  }
+}
+
+@keyframes rubik-beacon {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes rubik-pulse-quiet {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 /* Progresión cromática controlada por sección */
@@ -1402,6 +1951,7 @@ li {
 .project-body {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   gap: var(--space-2);
   padding: var(--space-5);
 }
@@ -1417,6 +1967,28 @@ li {
   color: var(--color-text-secondary);
   line-height: var(--leading-relaxed);
   max-width: none;
+}
+
+.project-stack {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+.project-print-meta {
+  display: none;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-2);
+}
+
+.project-link {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
 }
 
 /* ---------- Educación ---------- */
@@ -1794,7 +2366,7 @@ a.contact-value:hover {
   .site-header,
   .site-header::before,
   .site-footer::before,
-  .section-ruled::before,
+  .section-divider,
   .section-heading::before,
   .hero-section::before,
   .hero-role::before,
@@ -1850,6 +2422,27 @@ a.contact-value:hover {
     border: 1px solid #999999;
     background: transparent;
     color: #000000;
+  }
+
+  .project-media,
+  .project-links {
+    display: none !important;
+  }
+
+  .project-print-meta {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8pt;
+    margin: 6pt 0 0;
+    font-size: 10pt;
+  }
+
+  .project-print-meta dt {
+    font-weight: 600;
+  }
+
+  .project-print-meta dd {
+    margin: 2pt 0 0;
   }
 
   body {
