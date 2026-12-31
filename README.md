@@ -37,4 +37,32 @@ Portfolio profesional desarrollado con [Astro](https://astro.build) y TypeScript
 - `docs/` — dirección de diseño y estándares responsive
 - `tests/` — pruebas end-to-end (Playwright)
 
+## Publicación en GitHub Pages y fotos privadas
+
+El sitio se publica automáticamente en GitHub Pages con `.github/workflows/deploy.yml` al hacer push a `main`.
+
+- Las imágenes locales viven en `public/images/`, pero esa carpeta está ignorada por Git (`.gitignore`) para no subir fotos personales al repositorio.
+- Durante el despliegue, el workflow inyecta las imágenes desde **GitHub Secrets** antes de compilar.
+- Convención de secrets: `IMAGE_<NOMBRE>_<EXT>` en mayúsculas. Ejemplo: `IMAGE_PORTRAIT_WEBP` genera `public/images/portrait.webp`.
+- Cada secret debe contener la imagen en **base64** y pesar menos de 48 KB. Para optimizar fotos grandes a WebP se recomienda reducir a unos 640px de ancho.
+- El workflow fija `BASE_PATH` con la ruta del repositorio (`/Portfolio`) y `astro.config.mjs` la usa como `base`, de modo que imágenes, logo y estilos funcionan bajo `https://kuriakisma.github.io/Portfolio/`.
+
+Para configurar una imagen desde tu equipo (requiere `gh auth login`):
+
+```powershell
+npm run secret:image -- public/images/portrait.webp
+```
+
+Para ver el valor base64 sin configurarlo:
+
+```powershell
+npm run secret:image -- public/images/portrait.webp --print
+```
+
+Si quieres publicar una imagen nueva de proyecto, guárdala en `public/images/` con nombre en minúsculas (por ejemplo `proyecto-1.webp`), añádela en `portfolio.json` como `/images/proyecto-1.webp` y ejecuta:
+
+```powershell
+npm run secret:image -- public/images/proyecto-1.webp
+```
+
 Consulta `AGENTS.md` para los principios de ingeniería y estándares ATS que rigen este proyecto.

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import RubiksCube from '../components/RubiksCube.astro';
-import { normalizeImagePath, portfolio } from '../data/portfolio';
+import { portfolio, publicAssetUrl } from '../data/portfolio';
 
 const placeholderPortrait =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Ccircle cx='200' cy='158' r='56' fill='%238fa3bd' fill-opacity='0.55'/%3E%3Cpath d='M104 336c8-56 48-92 96-92s88 36 96 92' fill='%238fa3bd' fill-opacity='0.55'/%3E%3Ctext x='200' y='374' font-family='Inter, Arial, sans-serif' font-size='15' font-weight='500' fill='%236b8099' text-anchor='middle'%3EFoto de perfil%3C/text%3E%3C/svg%3E";
@@ -9,7 +9,8 @@ const placeholderPortrait =
 const placeholderProjectImage =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 300'%3E%3Cdefs%3E%3Cpattern id='g' width='30' height='30' patternUnits='userSpaceOnUse'%3E%3Cpath d='M30 0H0v30' fill='none' stroke='%234e9fc2' stroke-opacity='0.14' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='480' height='300' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%234e9fc2' stroke-width='1.5'%3E%3Crect x='204' y='98' width='72' height='54'/%3E%3Ccircle cx='223' cy='116' r='6' fill='%2365c3ca' stroke='none'/%3E%3Cpath d='M210 146l20-18 14 13 10-9 16 14' stroke='%23427cad'/%3E%3C/g%3E%3Ctext x='240' y='182' font-family='Inter, Arial, sans-serif' font-size='13' font-weight='500' fill='%23647a91' text-anchor='middle'%3EImagen del proyecto%3C/text%3E%3C/svg%3E";
 
-const portraitImage = normalizeImagePath(portfolio.portraitImage) ?? placeholderPortrait;
+const baseUrl = import.meta.env.BASE_URL;
+const portraitImage = publicAssetUrl(portfolio.portraitImage, placeholderPortrait, baseUrl);
 
 const visibleSkills = portfolio.skills.slice(0, 3);
 const extraSkills = portfolio.skills.slice(3);
@@ -406,7 +407,7 @@ const extraEducation = portfolio.education.slice(2);
               <article class="project-entry">
                 <div class="project-media">
                   <img
-                    src={normalizeImagePath(project.image) ?? placeholderProjectImage}
+                    src={publicAssetUrl(project.image, placeholderProjectImage, baseUrl)}
                     alt={`Vista previa de ${project.title}`}
                     width="480"
                     height="300"
@@ -476,7 +477,7 @@ const extraEducation = portfolio.education.slice(2);
                       <article class="project-entry">
                         <div class="project-media">
                           <img
-                            src={normalizeImagePath(project.image) ?? placeholderProjectImage}
+                            src={publicAssetUrl(project.image, placeholderProjectImage, baseUrl)}
                             alt={`Vista previa de ${project.title}`}
                             width="480"
                             height="300"

@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "build:private": "node scripts/build-private.mjs",
+    "secret:image": "node scripts/set-image-secret.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",

@@ -156,6 +156,22 @@ export function normalizeImagePath(rawPath?: string): string | undefined {
   return `${IMAGE_PUBLIC_PREFIX}${fileName}`;
 }
 
+/**
+ * Convierte una ruta de imagen del portfolio en la URL final respetando el
+ * `base` de Astro (por ejemplo `/Portfolio` en GitHub Pages).
+ */
+export function publicAssetUrl(
+  rawPath: string | undefined,
+  fallback: string,
+  base = '/',
+): string {
+  const normalized = normalizeImagePath(rawPath);
+  if (!normalized) return fallback;
+  if (/^(?:data:|blob:|https?:)/i.test(normalized)) return normalized;
+  const prefix = base.endsWith('/') ? base.slice(0, -1) : base;
+  return prefix ? `${prefix}${normalized}` : normalized;
+}
+
 export interface PostalAddressJsonLd {
   readonly '@type': 'PostalAddress';
   readonly name: string;

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { design } from '../config/design';
-import { buildPersonJsonLd, normalizeImagePath, portfolio } from './portfolio';
+import { buildPersonJsonLd, normalizeImagePath, portfolio, publicAssetUrl } from './portfolio';
 
 describe('portfolio data', () => {
   it('contains all required ATS sections with non-empty values', () => {
@@ -58,6 +58,20 @@ describe('portfolio data', () => {
     expect(normalizeImagePath('data:image/png;base64,abc')).toBe('data:image/png;base64,abc');
     expect(normalizeImagePath('')).toBeUndefined();
     expect(normalizeImagePath(undefined)).toBeUndefined();
+  });
+
+  it('builds public image URLs with the Astro base path for GitHub Pages', () => {
+    expect(publicAssetUrl('/images/portrait.webp', 'fallback', '/Portfolio')).toBe(
+      '/Portfolio/images/portrait.webp',
+    );
+    expect(publicAssetUrl('/images/portrait.webp', 'fallback', '/Portfolio/')).toBe(
+      '/Portfolio/images/portrait.webp',
+    );
+    expect(publicAssetUrl('/images/portrait.webp', 'fallback', '/')).toBe('/images/portrait.webp');
+    expect(publicAssetUrl(undefined, 'fallback', '/Portfolio')).toBe('fallback');
+    expect(publicAssetUrl('data:image/svg+xml,abc', 'fallback', '/Portfolio')).toBe(
+      'data:image/svg+xml,abc',
+    );
   });
 
   it('stores local portfolio images as lowercase public /images/ paths', () => {
