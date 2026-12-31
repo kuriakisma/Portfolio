@@ -1669,6 +1669,24 @@ li {
   overflow: hidden;
 }
 
+.section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.about-expand.section-expand {
+  max-width: none;
+  margin-top: 0;
+}
+
+.section-expand-grid {
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
 .about-interests-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -2230,10 +2248,6 @@ a.contact-value:hover {
     border-bottom: none;
   }
 
-  .edu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-5);
@@ -2401,6 +2415,12 @@ a.contact-value:hover {
     padding: 6pt 0 0;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border-top: none;
+  }
+
+  .section-expand-grid {
+    padding: 6pt 0 0;
+    border-top: none;
+    background: transparent;
   }
 
   .interest-item,

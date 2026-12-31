@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:private": "node scripts/build-private.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test": "vitest run",

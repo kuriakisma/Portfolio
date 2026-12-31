@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { design } from '../config/design';
-import { buildPersonJsonLd, portfolio } from './portfolio';
+import { buildPersonJsonLd, normalizeImagePath, portfolio } from './portfolio';
 
 describe('portfolio data', () => {
   it('contains all required ATS sections with non-empty values', () => {
@@ -44,6 +44,31 @@ describe('portfolio data', () => {
     expect(jsonLd.knowsAbout).toContain('Playwright');
     expect(jsonLd.knowsAbout).toContain('Git');
     expect(jsonLd.knowsAbout).toContain('GitHub');
+  });
+
+  it('normalizes local image paths to the public images folder', () => {
+    expect(normalizeImagePath('C:\\Users\\ADMIN\\Desktop\\CURRICULUM ATS\\Portfolio\\public\\images\\perfil.jpg')).toBe(
+      '/images/perfil.jpg',
+    );
+    expect(normalizeImagePath('public/images/perfil.webp')).toBe('/images/perfil.webp');
+    expect(normalizeImagePath('images/perfil.png')).toBe('/images/perfil.png');
+    expect(normalizeImagePath('/images/perfil.jpg')).toBe('/images/perfil.jpg');
+    expect(normalizeImagePath('  /images/perfil.jpg  ')).toBe('/images/perfil.jpg');
+    expect(normalizeImagePath('https://cdn.example.com/foto.jpg')).toBe('https://cdn.example.com/foto.jpg');
+    expect(normalizeImagePath('data:image/png;base64,abc')).toBe('data:image/png;base64,abc');
+    expect(normalizeImagePath('')).toBeUndefined();
+    expect(normalizeImagePath(undefined)).toBeUndefined();
+  });
+
+  it('stores local portfolio images as lowercase public /images/ paths', () => {
+    const imagePaths = [
+      portfolio.portraitImage,
+      ...portfolio.projects.map((project) => project.image),
+    ].filter((value): value is string => Boolean(value));
+
+    for (const imagePath of imagePaths) {
+      expect(imagePath).toMatch(/^\/images\/[a-z0-9][a-z0-9._-]*$/);
+    }
   });
 
   it('keeps core colors and fonts synchronized between design.ts and globals.css', () => {

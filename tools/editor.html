@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor local — portfolio.json</title>
+    <style>
+      :root {
+        --bg: #eaeff5;
+        --surface: #ffffff;
+        --surface-alt: #dde5ef;
+        --ink: #0b1220;
+        --ink-2: #263547;
+        --muted: #3e5066;
+        --border: #b8c6d8;
+        --border-strong: #8fa3bd;
+        --accent: #1c456b;
+        --accent-hover: #13324f;
+        --accent-light: #dde7f1;
+        --danger: #9f2222;
+        --danger-bg: #fceaea;
+        --ok: #165e39;
+        --ok-bg: #e6f5ed;
+        --bar-bg: #09111d;
+        --bar-ink: #f1f6f6;
+        --slot-1: #0b1220;
+        --slot-2: #427cad;
+        --slot-3: #4e9fc2;
+        --aqua: #65c3ca;
+      }
+
+      [data-theme='dark'] {
+        --bg: #0d1624;
+        --surface: #132033;
+        --surface-alt: #1a2b42;
+        --ink: #edf3f9;
+        --ink-2: #b7c8da;
+        --muted: #8ea5bd;
+        --border: #23364f;
+        --border-strong: #355072;
+        --accent: #7cc6dc;
+        --accent-hover: #90d9c0;
+        --accent-light: #1b2d45;
+        --danger: #f59a9a;
+        --danger-bg: #3b1c20;
+        --ok: #90d9c0;
+        --ok-bg: #13302b;
+        --bar-bg: #080e18;
+        --bar-ink: #edf3f9;
+        --slot-1: #427cad;
+        --slot-2: #4e9fc2;
+        --slot-3: #65c3ca;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--bar-bg);
+        color: var(--bar-ink);
+        border-bottom: 3px solid var(--slot-2);
+      }
+
+      .topbar-inner {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+
+      .topbar-title {
+        display: flex;
+        flex-direction: column;
+        gap: 0.1rem;
+      }
+
+      .topbar-title strong {
+        font-size: 0.95rem;
+        letter-spacing: -0.02em;
+      }
+
+      .topbar-title span {
+        font-size: 0.75rem;
+        color: #9eb3c9;
+      }
+
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
+        padding: 0.4rem 0.75rem;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 600;
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+        background: var(--accent-light);
+      }
+
+      .btn-primary {
+        background: var(--slot-2);
+        border-color: var(--slot-2);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--slot-3);
+        border-color: var(--slot-3);
+        color: #0b1220;
+      }
+
+      .btn-bar {
+        background: #18273e;
+        border-color: #355072;
+        color: #f1f6f6;
+      }
+
+      .btn-bar:hover {
+        background: #23364f;
+        border-color: var(--aqua);
+      }
+
+      .btn-danger {
+        color: var(--danger);
+        border-color: color-mix(in srgb, var(--danger) 40%, var(--border));
+        background: transparent;
+      }
+
+      .btn-danger:hover {
+        background: var(--danger-bg);
+        border-color: var(--danger);
+      }
+
+      .btn-sm {
+        min-height: 30px;
+        padding: 0.25rem 0.55rem;
+        font-size: 0.75rem;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .status {
+        display: none;
+        padding: 0.65rem 0.9rem;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        font-size: 0.85rem;
+        color: var(--ink);
+      }
+
+      .status.visible {
+        display: block;
+      }
+
+      .status.ok {
+        border-left-color: var(--ok);
+        background: var(--ok-bg);
+        color: var(--ok);
+      }
+
+      .status.err {
+        border-left-color: var(--danger);
+        background: var(--danger-bg);
+        color: var(--danger);
+      }
+
+      .section-panel {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--slot-2);
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .section-panel:nth-of-type(3n + 1) {
+        border-top-color: var(--slot-1);
+      }
+
+      .section-panel:nth-of-type(3n + 3) {
+        border-top-color: var(--slot-3);
+      }
+
+      .section-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.65rem;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+
+      .section-meta {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      .hint {
+        margin: 0;
+        font-size: 0.8rem;
+        color: var(--muted);
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+
+      @media (min-width: 640px) {
+        .grid-2 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 0.85rem;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+
+      .field label {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      input[type='text'],
+      input[type='email'],
+      input[type='url'],
+      textarea,
+      select {
+        width: 100%;
+        padding: 0.45rem 0.6rem;
+        font-family: inherit;
+        font-size: 0.875rem;
+        color: var(--ink);
+        background: var(--bg);
+        border: 1px solid var(--border-strong);
+        border-radius: 2px;
+      }
+
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+
+      input:focus-visible,
+      textarea:focus-visible,
+      select:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+      }
+
+      .item-card {
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--slot-2);
+        background: var(--surface-alt);
+        padding: 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
+
+      .item-card.is-overflow {
+        border-left-color: var(--aqua);
+        border-style: dashed;
+        border-left-style: solid;
+      }
+
+      .item-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .badge {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 0.68rem;
+        padding: 0.1rem 0.4rem;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink-2);
+      }
+
+      .badge-drawer {
+        border-color: var(--slot-3);
+        color: var(--accent);
+      }
+
+      .sub-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 130px auto;
+        gap: 0.5rem;
+        align-items: center;
+      }
+
+      .image-picker {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        align-items: center;
+      }
+
+      .image-picker input[type='text'] {
+        flex: 1 1 160px;
+        min-width: 0;
+      }
+
+      .image-thumb {
+        width: 44px;
+        height: 30px;
+        object-fit: cover;
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      .image-thumb--square {
+        width: 34px;
+        height: 34px;
+      }
+
+      .image-thumb[hidden] {
+        display: none;
+      }
+
+      @media (max-width: 560px) {
+        .sub-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-title">
+          <strong>Editor local — portfolio.json</strong>
+          <span>Edición offline sin modificar el portfolio público</span>
+        </div>
+
+        <div class="toolbar">
+          <button type="button" class="btn btn-bar" id="btn-open">Cargar portfolio.json</button>
+          <input type="file" id="file-input" accept=".json,application/json" class="sr-only" />
+          <button type="button" class="btn btn-bar" id="btn-images-dir">Carpeta images/</button>
+          <button type="button" class="btn btn-primary" id="btn-save">Guardar portfolio.json</button>
+          <button type="button" class="btn btn-bar" id="btn-copy">Copiar JSON</button>
+          <button type="button" class="btn btn-bar" id="btn-reset">Ejemplo base</button>
+          <button type="button" class="btn btn-bar" id="btn-theme" aria-label="Cambiar tema">Tema</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <p class="hint">
+        Cómo usarlo: pulsa <strong>Cargar portfolio.json</strong> y elige <code>src/data/portfolio.json</code>.
+        Para usar fotos propias, pulsa <strong>Carpeta images/</strong> y selecciona <code>Portfolio/public/images</code>;
+        después pulsa <strong>Elegir foto</strong> en el campo de imagen (la foto se copia a esa carpeta y se guarda como <code>/images/archivo</code>).
+        Edita, añade o elimina cajas y pulsa <strong>Guardar portfolio.json</strong> para sobrescribir o descargar el archivo actualizado.
+      </p>
+
+      <div id="editor-root"></div>
+    </main>
+
+    <script>
+      const STARTER = {
+        siteTitle: 'Nombre Apellido — Desarrollador Web | Portfolio',
+        siteDescription: 'Portfolio profesional optimizado para accesibilidad, rendimiento web y lectura ATS.',
+        brandLabel: 'Portfolio',
+        name: 'Nombre Apellido',
+        role: 'Desarrollador Web especializado en interfaces accesibles',
+        heroSummary: 'Resumen profesional breve en 1-2 frases con tus especialidades y tecnologías principales.',
+        heroPrimaryCta: 'Ver proyectos',
+        heroSecondaryCta: 'Contactar',
+        heroFacts: [
+          { label: 'Enfoque principal', value: 'Frontend, accesibilidad y rendimiento web' },
+          { label: 'Tecnologías clave', value: 'TypeScript, Astro, React, HTML5, CSS3' },
+          { label: 'Ubicación', value: 'Ciudad, País' },
+        ],
+        navigation: [
+          { label: 'Inicio', href: '#inicio' },
+          { label: 'Sobre mí', href: '#sobre-mi' },
+          { label: 'Habilidades', href: '#habilidades' },
+          { label: 'Experiencia', href: '#experiencia' },
+          { label: 'Proyectos', href: '#proyectos' },
+          { label: 'Educación', href: '#educacion' },
+          { label: 'Contacto', href: '#contacto' },
+        ],
+        aboutParagraphs: ['Párrafo principal sobre tu forma de trabajar y qué problemas resuelves.'],
+        aboutMoreLabel: 'Más información sobre mí',
+        aboutInterests: [
+          { title: 'Área de interés 1', description: 'Descripción breve y concreta.' },
+        ],
+        skills: [
+          {
+            title: 'Lenguajes',
+            items: [{ name: 'TypeScript', level: 'Avanzado' }],
+          },
+        ],
+        experience: [
+          {
+            role: 'Puesto',
+            company: 'Empresa',
+            periodLabel: '2024 a la fecha',
+            startDate: '2024-01',
+            summary: 'Acción + tecnología + resultado real verificable.',
+            technologies: ['TypeScript'],
+          },
+        ],
+        projects: [
+          {
+            title: 'Proyecto 1',
+            description: 'Qué problema resuelve, stack principal y tu aporte.',
+            stack: ['TypeScript', 'Astro'],
+            role: 'Diseño y desarrollo.',
+            outcome: 'Resultado verificable.',
+          },
+        ],
+        education: [
+          {
+            title: 'Titulación o certificación',
+            institution: 'Institución',
+            periodLabel: '2020 a 2024',
+            startDate: '2020-09',
+            endDate: '2024-06',
+            detail: 'Detalle breve.',
+          },
+        ],
+        contactLead: '¿Tienes un proyecto en mente? Escríbeme.',
+        email: 'correo@ejemplo.com',
+        location: 'Ciudad, País',
+        contactChannels: [
+          { label: 'Correo', value: 'correo@ejemplo.com', href: 'mailto:correo@ejemplo.com' },
+        ],
+        sameAs: ['https://github.com/usuario'],
+        footerNote: 'Portfolio profesional — código limpio, accesibilidad y rendimiento web.',
+        sections: {
+          about: {
+            title: 'Sobre mí',
+            summary: 'Código limpio, arquitectura comprensible y compatibilidad real con ATS.',
+          },
+          skills: {
+            title: 'Habilidades técnicas',
+            summary: 'Tecnologías y metodologías presentadas en texto real para lectura humana y ATS.',
+            moreLabel: 'Más categorías',
+          },
+          experience: {
+            title: 'Experiencia profesional',
+            summary: 'Trayectoria en desarrollo frontend, accesibilidad y pruebas automatizadas.',
+            moreLabel: 'Más experiencia',
+          },
+          projects: {
+            title: 'Proyectos destacados',
+            summary: 'Selección de proyectos presentados en formato visual modular con título, resumen y vista previa.',
+            moreLabel: 'Más proyectos',
+          },
+          education: {
+            title: 'Educación',
+            summary: 'Formación académica y certificaciones en accesibilidad web.',
+            moreLabel: 'Más formación',
+          },
+          contact: {
+            title: 'Contacto',
+            summary: 'Canales directos para oportunidades laborales o colaboración técnica.',
+            ctaLabel: 'Escribir por correo',
+          },
+        },
+        ui: {
+          skipLink: 'Saltar al contenido principal',
+          menuButton: 'Menú',
+          footerEmailLabel: 'Correo',
+          footerTopLabel: 'Volver arriba',
+          projectRepoLabel: 'Ver código',
+          projectDemoLabel: 'Demo en vivo',
+          projectRoleLabel: 'Rol',
+          projectOutcomeLabel: 'Resultado',
+          currentLabel: 'Actualidad',
+        },
+      };
+
+      const SKILL_LEVELS = ['Básico', 'Intermedio', 'Avanzado', 'Experto'];
+      const ALLOWED_IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.avif']);
+      const IMAGE_ACCEPT = '.jpg,.jpeg,.png,.webp,.svg,.gif,.avif,image/*';
+
+      let state = structuredClone(STARTER);
+      let fileHandle = null;
+      let imagesDirHandle = null;
+      const previewUrls = new Map();
+
+      const root = document.getElementById('editor-root');
+      const statusEl = document.getElementById('status');
+      const fileInput = document.getElementById('file-input');
+      const imagesDirBtn = document.getElementById('btn-images-dir');
+
+      function setStatus(message, kind = '') {
+        statusEl.textContent = message;
+        statusEl.className = 'status visible' + (kind ? ' ' + kind : '');
+      }
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        for (const [key, val] of Object.entries(attrs)) {
+          if (val === undefined || val === null) continue;
+          if (key === 'class') node.className = val;
+          else if (key === 'text') node.textContent = val;
+          else if (key.startsWith('on') && typeof val === 'function') {
+            node.addEventListener(key.slice(2).toLowerCase(), val);
+          } else {
+            node.setAttribute(key, String(val));
+          }
+        }
+        for (const child of children) {
+          if (child) node.appendChild(child);
+        }
+        return node;
+      }
+
+      function field(label, value, onInput, opts = {}) {
+        const id = 'f-' + Math.random().toString(36).slice(2, 9);
+        const input = opts.multiline
+          ? el('textarea', { id, placeholder: opts.placeholder || '' })
+          : el('input', {
+              id,
+              type: opts.type || 'text',
+              placeholder: opts.placeholder || '',
+            });
+        input.value = value ?? '';
+        input.addEventListener('input', () => onInput(input.value));
+        return el('div', { class: 'field' }, [
+          el('label', { for: id, text: label }),
+          input,
+        ]);
+      }
+
+      function sanitizeImageName(rawName) {
+        const dotIdx = rawName.lastIndexOf('.');
+        const ext = dotIdx >= 0 ? rawName.slice(dotIdx).toLowerCase() : '';
+        const stem = (dotIdx >= 0 ? rawName.slice(0, dotIdx) : rawName)
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .replace(/[^a-z0-9._-]+/g, '-')
+          .replace(/^-+|-+$/g, '') || 'imagen';
+        return { safeName: `${stem}${ext}`, ext };
+      }
+
+      const PUBLIC_IMAGES_PREFIX = '/images/';
+      const EDITOR_PUBLIC_IMAGES_PATH = '../public/images/';
+
+      function normalizeImagePath(rawPath) {
+        if (!rawPath) return '';
+        const trimmed = String(rawPath).trim();
+        if (!trimmed) return '';
+        if (/^(?:data:|blob:|https?:)/i.test(trimmed)) return trimmed;
+
+        const slashPath = trimmed.replace(/\\/g, '/');
+        const publicMarker = '/public/images/';
+        const publicIdx = slashPath.toLowerCase().lastIndexOf(publicMarker);
+        let fileName;
+        if (publicIdx >= 0) {
+          fileName = slashPath.slice(publicIdx + publicMarker.length);
+        } else {
+          const imagesMatch = /(?:^|\/)images\//i.exec(slashPath);
+          fileName = imagesMatch
+            ? slashPath.slice(imagesMatch.index + imagesMatch[0].length)
+            : slashPath;
+        }
+        fileName = fileName.replace(/^\/+/, '');
+        return fileName ? PUBLIC_IMAGES_PREFIX + fileName : '';
+      }
+
+      function resolveThumbSrc(rawPath) {
+        const normalized = normalizeImagePath(rawPath);
+        if (!normalized) return '';
+        if (previewUrls.has(normalized)) return previewUrls.get(normalized);
+        if (/^(?:data:|blob:|https?:)/i.test(normalized)) return normalized;
+        const relativeFile = normalized
+          .slice(PUBLIC_IMAGES_PREFIX.length)
+          .split('/')
+          .map(encodeURIComponent)
+          .join('/');
+        return EDITOR_PUBLIC_IMAGES_PATH + relativeFile;
+      }
+
+      function updateImagesDirButton() {
+        if (!imagesDirBtn) return;
+        imagesDirBtn.textContent = imagesDirHandle
+          ? `images/: ${imagesDirHandle.name}`
+          : 'Carpeta images/';
+      }
+
+      async function ensureImagesDir() {
+        if (imagesDirHandle) return imagesDirHandle;
+        if (!('showDirectoryPicker' in window)) return null;
+        try {
+          const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+          if (handle.name.toLowerCase() !== 'images') {
+            setStatus('Selecciona la carpeta "images" que está dentro de Portfolio/public (Portfolio/public/images).', 'err');
+            return null;
+          }
+          imagesDirHandle = handle;
+          updateImagesDirButton();
+          setStatus(`Carpeta de imágenes conectada: "${imagesDirHandle.name}" (Portfolio/public/images).`, 'ok');
+          return imagesDirHandle;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return null;
+          setStatus('No se pudo acceder a la carpeta de imágenes: ' + (err.message || err), 'err');
+          return null;
+        }
+      }
+
+      async function copyImageIntoFolder(file) {
+        const { safeName, ext } = sanitizeImageName(file.name);
+        if (!ALLOWED_IMAGE_EXTS.has(ext) && !(file.type && file.type.startsWith('image/'))) {
+          throw new Error('Formato no compatible. Usa JPG, PNG, WebP, SVG, GIF o AVIF.');
+        }
+
+        const dir = imagesDirHandle;
+        if (!dir) {
+          throw new Error('Conecta primero la carpeta Portfolio/public/images con el botón "Carpeta images/" y vuelve a elegir la foto.');
+        }
+
+        const webPath = `/images/${safeName}`;
+        try {
+          const destHandle = await dir.getFileHandle(safeName, { create: true });
+          const writable = await destHandle.createWritable();
+          await writable.write(file);
+          await writable.close();
+        } catch (err) {
+          throw new Error(`No se pudo copiar "${safeName}" en Portfolio/public/images: ` + (err.message || err));
+        }
+        setStatus(`Imagen copiada en Portfolio/public/images/${safeName} y asignada a ${webPath}.`, 'ok');
+
+        const prevUrl = previewUrls.get(webPath);
+        if (prevUrl) URL.revokeObjectURL(prevUrl);
+        previewUrls.set(webPath, URL.createObjectURL(file));
+
+        return webPath;
+      }
+
+      function imageField(label, value, onChange, opts = {}) {
+        const id = 'f-' + Math.random().toString(36).slice(2, 9);
+        const input = el('input', {
+          id,
+          type: 'text',
+          placeholder: opts.placeholder || '/images/mi-imagen.webp',
+        });
+        input.value = value ?? '';
+
+        const thumb = el('img', {
+          class: 'image-thumb' + (opts.square ? ' image-thumb--square' : ''),
+          alt: 'Vista previa',
+        });
+
+        const refreshThumb = (val) => {
+          const src = resolveThumbSrc(val);
+          if (src) {
+            thumb.src = src;
+            thumb.hidden = false;
+          } else {
+            thumb.removeAttribute('src');
+            thumb.hidden = true;
+          }
+        };
+        thumb.addEventListener('error', () => {
+          thumb.hidden = true;
+        });
+        refreshThumb(value);
+
+        input.addEventListener('input', () => {
+          const next = input.value.trim();
+          onChange(next);
+          refreshThumb(next);
+        });
+
+        input.addEventListener('blur', () => {
+          const normalized = normalizeImagePath(input.value);
+          if (normalized !== input.value) {
+            input.value = normalized;
+            onChange(normalized);
+            refreshThumb(normalized);
+          }
+        });
+
+        const hiddenFile = el('input', {
+          type: 'file',
+          accept: IMAGE_ACCEPT,
+          class: 'sr-only',
+        });
+
+        const handleSelectedFile = async (file) => {
+          if (!file) return;
+          try {
+            const webPath = await copyImageIntoFolder(file);
+            input.value = webPath;
+            onChange(webPath);
+            refreshThumb(webPath);
+          } catch (err) {
+            setStatus('Error con la imagen: ' + (err.message || err), 'err');
+          }
+        };
+
+        hiddenFile.addEventListener('change', async () => {
+          const file = hiddenFile.files && hiddenFile.files[0];
+          await handleSelectedFile(file);
+          hiddenFile.value = '';
+        });
+
+        const pickBtn = el('button', {
+          type: 'button',
+          class: 'btn btn-sm',
+          text: 'Elegir foto',
+          onClick: async () => {
+            if (!imagesDirHandle) {
+              const dir = await ensureImagesDir();
+              if (!dir) {
+                setStatus('Sin carpeta de imágenes conectada. Pulsa "Carpeta images/" y selecciona Portfolio/public/images.', 'err');
+                return;
+              }
+              setStatus('Carpeta Portfolio/public/images conectada. Pulsa de nuevo "Elegir foto" para seleccionar la imagen.', 'ok');
+              return;
+            }
+            if ('showOpenFilePicker' in window) {
+              try {
+                const [picked] = await window.showOpenFilePicker({
+                  multiple: false,
+                  types: [
+                    {
+                      description: 'Imágenes (JPG, PNG, WebP, SVG, GIF, AVIF)',
+                      accept: {
+                        'image/*': ['.jpg', '.jpeg', '.png', '.webp', '.svg', '.gif', '.avif'],
+                      },
+                    },
+                  ],
+                });
+                const file = await picked.getFile();
+                await handleSelectedFile(file);
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+            hiddenFile.click();
+          },
+        });
+
+        const clearBtn = el('button', {
+          type: 'button',
+          class: 'btn btn-danger btn-sm',
+          text: 'Quitar',
+          onClick: () => {
+            input.value = '';
+            onChange('');
+            refreshThumb('');
+          },
+        });
+
+        return el('div', { class: 'field' }, [
+          el('label', { for: id, text: label }),
+          el('div', { class: 'image-picker' }, [thumb, input, hiddenFile, pickBtn, clearBtn]),
+        ]);
+      }
+
+      function splitCsv(text) {
+        return text
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+      }
+
+      function cleanData(raw) {
+        const copy = structuredClone(raw);
+        const normalizedPortrait = normalizeImagePath(copy.portraitImage);
+        if (normalizedPortrait) copy.portraitImage = normalizedPortrait;
+        else delete copy.portraitImage;
+        for (const exp of copy.experience || []) {
+          if (!exp.endDate) delete exp.endDate;
+        }
+        for (const edu of copy.education || []) {
+          if (!edu.endDate) delete edu.endDate;
+        }
+        for (const proj of copy.projects || []) {
+          const normalizedImage = normalizeImagePath(proj.image);
+          if (normalizedImage) proj.image = normalizedImage;
+          else delete proj.image;
+          if (!proj.repoUrl) delete proj.repoUrl;
+          if (!proj.liveUrl) delete proj.liveUrl;
+        }
+        for (const ch of copy.contactChannels || []) {
+          if (!ch.href) delete ch.href;
+        }
+        return copy;
+      }
+
+      function drawerMeta(count, limit, label) {
+        if (count <= limit) return `${count} ${label} (todos visibles)`;
+        return `${count} ${label} → ${limit} visibles + ${count - limit} en desplegable`;
+      }
+
+      function makePanel(title, meta, hint, bodyNodes, addButton) {
+        const head = el('div', { class: 'section-head' }, [
+          el('h2', { text: title }),
+          el('span', { class: 'section-meta', text: meta }),
+        ]);
+        const children = [head];
+        if (hint) children.push(el('p', { class: 'hint', text: hint }));
+        children.push(...bodyNodes);
+        if (addButton) children.push(addButton);
+        return el('section', { class: 'section-panel' }, children);
+      }
+
+      function render() {
+        root.innerHTML = '';
+
+        // 1. Hero y metadatos
+        const factsList = el('div', { class: 'cards-list' });
+        state.heroFacts.forEach((fact, idx) => {
+          factsList.appendChild(
+            el('div', { class: 'item-card' }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', { class: 'badge', text: `Dato rápido ${idx + 1}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.heroFacts.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Etiqueta', fact.label, (v) => (fact.label = v)),
+                field('Valor', fact.value, (v) => (fact.value = v)),
+              ]),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '1. Metadatos y Hero',
+            `${state.heroFacts.length} datos rápidos`,
+            'Información principal visible al abrir la página y en metadatos ATS.',
+            [
+              el('div', { class: 'grid-2' }, [
+                field('Título de la pestaña (siteTitle)', state.siteTitle, (v) => (state.siteTitle = v)),
+                field('Marca en header (brandLabel)', state.brandLabel, (v) => (state.brandLabel = v)),
+                field('Nombre completo (name)', state.name, (v) => (state.name = v)),
+                field('Rol / titular (role)', state.role, (v) => (state.role = v)),
+                field('Botón principal (heroPrimaryCta)', state.heroPrimaryCta, (v) => (state.heroPrimaryCta = v)),
+                field('Botón secundario (heroSecondaryCta)', state.heroSecondaryCta, (v) => (state.heroSecondaryCta = v)),
+              ]),
+              imageField(
+                'Foto de perfil (portraitImage, opcional)',
+                state.portraitImage || '',
+                (v) => (state.portraitImage = v),
+                { placeholder: '/images/perfil.webp', square: true },
+              ),
+              field('Descripción meta / SEO (siteDescription)', state.siteDescription, (v) => (state.siteDescription = v), { multiline: true }),
+              field('Resumen del hero (heroSummary)', state.heroSummary, (v) => (state.heroSummary = v), { multiline: true }),
+              factsList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir dato rápido',
+              onClick: () => {
+                state.heroFacts.push({ label: '', value: '' });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 2. Sobre mí
+        const parasList = el('div', { class: 'cards-list' });
+        state.aboutParagraphs.forEach((p, idx) => {
+          parasList.appendChild(
+            el('div', { class: 'item-card' }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', { class: 'badge', text: `Párrafo ${idx + 1}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.aboutParagraphs.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              field('Texto', p, (v) => (state.aboutParagraphs[idx] = v), { multiline: true }),
+            ]),
+          );
+        });
+
+        const interestsList = el('div', { class: 'grid-2' });
+        state.aboutInterests.forEach((item, idx) => {
+          interestsList.appendChild(
+            el('div', { class: 'item-card' }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', { class: 'badge badge-drawer', text: `Desplegable ${idx + 1}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.aboutInterests.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              field('Título', item.title, (v) => (item.title = v)),
+              field('Descripción', item.description, (v) => (item.description = v), { multiline: true }),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '2. Sobre mí',
+            `${state.aboutParagraphs.length} párrafos · ${state.aboutInterests.length} en desplegable`,
+            'Los elementos de «aboutInterests» aparecen dentro del desplegable de Sobre mí.',
+            [
+              el('div', { class: 'grid-2' }, [
+                field('Título de la sección', state.sections.about.title, (v) => (state.sections.about.title = v)),
+                field('Subtítulo de la sección', state.sections.about.summary, (v) => (state.sections.about.summary = v)),
+              ]),
+              parasList,
+              el('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                text: '+ Añadir párrafo',
+                onClick: () => {
+                  state.aboutParagraphs.push('');
+                  render();
+                },
+              }),
+              field('Texto del botón desplegable (aboutMoreLabel)', state.aboutMoreLabel, (v) => (state.aboutMoreLabel = v)),
+              interestsList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir caja al desplegable',
+              onClick: () => {
+                state.aboutInterests.push({ title: '', description: '' });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 3. Habilidades
+        const skillsList = el('div', { class: 'cards-list' });
+        state.skills.forEach((cat, cIdx) => {
+          const isExtra = cIdx >= 3;
+          const itemsBox = el('div', { class: 'cards-list' });
+          cat.items.forEach((sk, sIdx) => {
+            const nameInput = el('input', { type: 'text', placeholder: 'Nombre (ej. TypeScript)' });
+            nameInput.value = sk.name;
+            nameInput.addEventListener('input', () => (sk.name = nameInput.value));
+
+            const levelSelect = el('select', {});
+            for (const lvl of SKILL_LEVELS) {
+              const opt = el('option', { value: lvl, text: lvl });
+              if (sk.level === lvl) opt.selected = true;
+              levelSelect.appendChild(opt);
+            }
+            levelSelect.addEventListener('change', () => (sk.level = levelSelect.value));
+
+            itemsBox.appendChild(
+              el('div', { class: 'sub-row' }, [
+                nameInput,
+                levelSelect,
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Quitar',
+                  onClick: () => {
+                    cat.items.splice(sIdx, 1);
+                    render();
+                  },
+                }),
+              ]),
+            );
+          });
+
+          skillsList.appendChild(
+            el('div', { class: 'item-card' + (isExtra ? ' is-overflow' : '') }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', {
+                  class: 'badge' + (isExtra ? ' badge-drawer' : ''),
+                  text: isExtra ? `Categoría ${cIdx + 1} (en desplegable)` : `Categoría ${cIdx + 1}`,
+                }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar categoría',
+                  onClick: () => {
+                    state.skills.splice(cIdx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              field('Nombre de la categoría', cat.title, (v) => (cat.title = v)),
+              itemsBox,
+              el('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                text: '+ Añadir habilidad',
+                onClick: () => {
+                  cat.items.push({ name: '', level: 'Intermedio' });
+                  render();
+                },
+              }),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '3. Habilidades técnicas',
+            drawerMeta(state.skills.length, 3, 'categorías'),
+            'Usa una tecnología por fila (sin «/») para máxima compatibilidad ATS. A partir de la 4.ª categoría aparece el desplegable.',
+            [
+              el('div', { class: 'grid-3' }, [
+                field('Título de la sección', state.sections.skills.title, (v) => (state.sections.skills.title = v)),
+                field('Subtítulo de la sección', state.sections.skills.summary, (v) => (state.sections.skills.summary = v)),
+                field('Texto del desplegable', state.sections.skills.moreLabel || '', (v) => (state.sections.skills.moreLabel = v)),
+              ]),
+              skillsList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir categoría',
+              onClick: () => {
+                state.skills.push({ title: 'Nueva categoría', items: [{ name: '', level: 'Intermedio' }] });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 4. Experiencia
+        const expList = el('div', { class: 'cards-list' });
+        state.experience.forEach((job, idx) => {
+          const isExtra = idx >= 2;
+          expList.appendChild(
+            el('div', { class: 'item-card' + (isExtra ? ' is-overflow' : '') }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', {
+                  class: 'badge' + (isExtra ? ' badge-drawer' : ''),
+                  text: isExtra ? `Experiencia ${idx + 1} (en desplegable)` : `Experiencia ${idx + 1}`,
+                }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.experience.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Puesto (role)', job.role, (v) => (job.role = v)),
+                field('Empresa (company)', job.company, (v) => (job.company = v)),
+                field('Inicio ISO (YYYY-MM o YYYY)', job.startDate, (v) => (job.startDate = v), { placeholder: '2023-03' }),
+                field('Fin ISO (vacío = actual)', job.endDate || '', (v) => (job.endDate = v.trim()), { placeholder: '2025-06' }),
+                field('Etiqueta legible (periodLabel)', job.periodLabel, (v) => (job.periodLabel = v)),
+                field('Tecnologías (separadas por coma)', (job.technologies || []).join(', '), (v) => (job.technologies = splitCsv(v))),
+              ]),
+              field('Resumen (verbo + tecnología + resultado real)', job.summary, (v) => (job.summary = v), { multiline: true }),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '4. Experiencia profesional',
+            drawerMeta(state.experience.length, 2, 'experiencias'),
+            'Se muestran 2 experiencias; a partir de la 3.ª pasan automáticamente al desplegable.',
+            [
+              el('div', { class: 'grid-3' }, [
+                field('Título de la sección', state.sections.experience.title, (v) => (state.sections.experience.title = v)),
+                field('Subtítulo de la sección', state.sections.experience.summary, (v) => (state.sections.experience.summary = v)),
+                field('Texto del desplegable', state.sections.experience.moreLabel || '', (v) => (state.sections.experience.moreLabel = v)),
+              ]),
+              expList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir experiencia',
+              onClick: () => {
+                state.experience.push({
+                  role: '',
+                  company: '',
+                  periodLabel: '',
+                  startDate: '',
+                  summary: '',
+                  technologies: [],
+                });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 5. Proyectos (3x1 + desplegable desde el 4.º)
+        const projList = el('div', { class: 'cards-list' });
+        state.projects.forEach((proj, idx) => {
+          const isExtra = idx >= 3;
+          projList.appendChild(
+            el('div', { class: 'item-card' + (isExtra ? ' is-overflow' : '') }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', {
+                  class: 'badge' + (isExtra ? ' badge-drawer' : ''),
+                  text: isExtra ? `Proyecto ${idx + 1} (en desplegable)` : `Proyecto ${idx + 1} (fila 3×1 visible)`,
+                }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.projects.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Título (title)', proj.title, (v) => (proj.title = v)),
+                imageField(
+                  'Imagen del proyecto (opcional)',
+                  proj.image || '',
+                  (v) => (proj.image = v),
+                  { placeholder: '/images/proyecto.webp' },
+                ),
+                field('Stack (separado por coma)', (proj.stack || []).join(', '), (v) => (proj.stack = splitCsv(v))),
+                field('Rol (visible en impresión PDF)', proj.role, (v) => (proj.role = v)),
+                field('URL repositorio (repoUrl, opcional)', proj.repoUrl || '', (v) => (proj.repoUrl = v.trim()), { type: 'url', placeholder: 'https://github.com/...' }),
+                field('URL demo (liveUrl, opcional)', proj.liveUrl || '', (v) => (proj.liveUrl = v.trim()), { type: 'url', placeholder: 'https://...' }),
+              ]),
+              field('Descripción corta', proj.description, (v) => (proj.description = v), { multiline: true }),
+              field('Resultado (visible en impresión PDF)', proj.outcome, (v) => (proj.outcome = v)),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '5. Proyectos destacados',
+            drawerMeta(state.projects.length, 3, 'proyectos'),
+            'Se muestran en fila 3×1. Al añadir un 4.º proyecto o más, aparece automáticamente el desplegable «Más proyectos».',
+            [
+              el('div', { class: 'grid-3' }, [
+                field('Título de la sección', state.sections.projects.title, (v) => (state.sections.projects.title = v)),
+                field('Subtítulo de la sección', state.sections.projects.summary, (v) => (state.sections.projects.summary = v)),
+                field('Texto del desplegable', state.sections.projects.moreLabel || '', (v) => (state.sections.projects.moreLabel = v)),
+              ]),
+              projList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir proyecto',
+              onClick: () => {
+                state.projects.push({
+                  title: '',
+                  description: '',
+                  stack: [],
+                  role: '',
+                  outcome: '',
+                });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 6. Educación
+        const eduList = el('div', { class: 'cards-list' });
+        state.education.forEach((edu, idx) => {
+          const isExtra = idx >= 2;
+          eduList.appendChild(
+            el('div', { class: 'item-card' + (isExtra ? ' is-overflow' : '') }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', {
+                  class: 'badge' + (isExtra ? ' badge-drawer' : ''),
+                  text: isExtra ? `Formación ${idx + 1} (en desplegable)` : `Formación ${idx + 1}`,
+                }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.education.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Título / certificación', edu.title, (v) => (edu.title = v)),
+                field('Institución', edu.institution, (v) => (edu.institution = v)),
+                field('Inicio ISO (YYYY-MM o YYYY)', edu.startDate, (v) => (edu.startDate = v), { placeholder: '2018-09' }),
+                field('Fin ISO (opcional)', edu.endDate || '', (v) => (edu.endDate = v.trim()), { placeholder: '2022-06' }),
+                field('Etiqueta legible (periodLabel)', edu.periodLabel, (v) => (edu.periodLabel = v)),
+              ]),
+              field('Detalle', edu.detail, (v) => (edu.detail = v), { multiline: true }),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '6. Educación y certificaciones',
+            drawerMeta(state.education.length, 2, 'elementos'),
+            'Se muestran 2 elementos; a partir del 3.º pasan automáticamente al desplegable.',
+            [
+              el('div', { class: 'grid-3' }, [
+                field('Título de la sección', state.sections.education.title, (v) => (state.sections.education.title = v)),
+                field('Subtítulo de la sección', state.sections.education.summary, (v) => (state.sections.education.summary = v)),
+                field('Texto del desplegable', state.sections.education.moreLabel || '', (v) => (state.sections.education.moreLabel = v)),
+              ]),
+              eduList,
+            ],
+            el('button', {
+              type: 'button',
+              class: 'btn btn-sm',
+              text: '+ Añadir formación',
+              onClick: () => {
+                state.education.push({
+                  title: '',
+                  institution: '',
+                  periodLabel: '',
+                  startDate: '',
+                  detail: '',
+                });
+                render();
+              },
+            }),
+          ),
+        );
+
+        // 7. Contacto y pie
+        const channelsList = el('div', { class: 'cards-list' });
+        state.contactChannels.forEach((ch, idx) => {
+          channelsList.appendChild(
+            el('div', { class: 'item-card' }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', { class: 'badge', text: `Canal ${idx + 1}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.contactChannels.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-3' }, [
+                field('Etiqueta', ch.label, (v) => (ch.label = v)),
+                field('Texto visible', ch.value, (v) => (ch.value = v)),
+                field('Enlace href (opcional)', ch.href || '', (v) => (ch.href = v.trim())),
+              ]),
+            ]),
+          );
+        });
+
+        root.appendChild(
+          makePanel(
+            '7. Contacto, enlaces y pie',
+            `${state.contactChannels.length} canales`,
+            'Los enlaces de «sameAs» se usan en el JSON-LD Person y en el footer.',
+            [
+              el('div', { class: 'grid-3' }, [
+                field('Título de la sección', state.sections.contact.title, (v) => (state.sections.contact.title = v)),
+                field('Subtítulo de la sección', state.sections.contact.summary, (v) => (state.sections.contact.summary = v)),
+                field('Botón de correo', state.sections.contact.ctaLabel || '', (v) => (state.sections.contact.ctaLabel = v)),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Correo principal (email)', state.email, (v) => (state.email = v), { type: 'email' }),
+                field('Ubicación (location)', state.location, (v) => (state.location = v)),
+              ]),
+              field('Frase de llamada (contactLead)', state.contactLead, (v) => (state.contactLead = v)),
+              channelsList,
+              el('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                text: '+ Añadir canal de contacto',
+                onClick: () => {
+                  state.contactChannels.push({ label: '', value: '' });
+                  render();
+                },
+              }),
+              field(
+                'URLs de perfil para JSON-LD / footer (sameAs, separadas por coma)',
+                (state.sameAs || []).join(', '),
+                (v) => (state.sameAs = splitCsv(v)),
+              ),
+              field('Nota del pie (footerNote)', state.footerNote, (v) => (state.footerNote = v)),
+            ],
+          ),
+        );
+
+        // 8. Navegación
+        const navList = el('div', { class: 'cards-list' });
+        state.navigation.forEach((item, idx) => {
+          navList.appendChild(
+            el('div', { class: 'item-card' }, [
+              el('div', { class: 'item-card-head' }, [
+                el('span', { class: 'badge', text: `Enlace ${idx + 1}` }),
+                el('button', {
+                  type: 'button',
+                  class: 'btn btn-danger btn-sm',
+                  text: 'Eliminar',
+                  onClick: () => {
+                    state.navigation.splice(idx, 1);
+                    render();
+                  },
+                }),
+              ]),
+              el('div', { class: 'grid-2' }, [
+                field('Texto', item.label, (v) => (item.label = v)),
+                field('Destino (href)', item.href, (v) => (item.href = v)),
+              ]),
+            ]),
+          );
+        });
+
+        const sectionTitlesList = el('div', { class: 'grid-2' }, [
+          field('Título sección 2 (Sobre mí)', state.sections.about.title, (v) => (state.sections.about.title = v)),
+          field('Título sección 3 (Habilidades)', state.sections.skills.title, (v) => (state.sections.skills.title = v)),
+          field('Título sección 4 (Experiencia)', state.sections.experience.title, (v) => (state.sections.experience.title = v)),
+          field('Título sección 5 (Proyectos)', state.sections.projects.title, (v) => (state.sections.projects.title = v)),
+          field('Título sección 6 (Educación)', state.sections.education.title, (v) => (state.sections.education.title = v)),
+          field('Título sección 7 (Contacto)', state.sections.contact.title, (v) => (state.sections.contact.title = v)),
+        ]);
+
+        const uiLabelsList = el('div', { class: 'grid-3' }, [
+          field('Skip link accesibilidad', state.ui.skipLink, (v) => (state.ui.skipLink = v)),
+          field('Botón menú móvil', state.ui.menuButton, (v) => (state.ui.menuButton = v)),
+          field('Etiqueta «Actualidad»', state.ui.currentLabel, (v) => (state.ui.currentLabel = v)),
+          field('Enlace correo (footer)', state.ui.footerEmailLabel, (v) => (state.ui.footerEmailLabel = v)),
+          field('Enlace volver arriba (footer)', state.ui.footerTopLabel, (v) => (state.ui.footerTopLabel = v)),
+          field('Enlace código (proyectos)', state.ui.projectRepoLabel, (v) => (state.ui.projectRepoLabel = v)),
+          field('Enlace demo (proyectos)', state.ui.projectDemoLabel, (v) => (state.ui.projectDemoLabel = v)),
+          field('Etiqueta «Rol» (PDF)', state.ui.projectRoleLabel, (v) => (state.ui.projectRoleLabel = v)),
+          field('Etiqueta «Resultado» (PDF)', state.ui.projectOutcomeLabel, (v) => (state.ui.projectOutcomeLabel = v)),
+        ]);
+
+        root.appendChild(
+          makePanel(
+            '8. Navegación principal, títulos y textos de interfaz',
+            `${state.navigation.length} enlaces`,
+            'Edita aquí los enlaces del menú, todos los títulos de las secciones y las etiquetas restantes de la interfaz.',
+            [
+              navList,
+              el('button', {
+                type: 'button',
+                class: 'btn btn-sm',
+                text: '+ Añadir enlace',
+                onClick: () => {
+                  state.navigation.push({ label: '', href: '#' });
+                  render();
+                },
+              }),
+              el('p', { class: 'hint', text: 'Títulos de las secciones (sincronizados con los paneles 2–7):' }),
+              sectionTitlesList,
+              el('p', { class: 'hint', text: 'Etiquetas de botones, enlaces y pie de página:' }),
+              uiLabelsList,
+            ],
+          ),
+        );
+      }
+
+      function applyLoadedJson(text, sourceLabel) {
+        const parsed = JSON.parse(text);
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.projects)) {
+          throw new Error('El JSON no tiene la estructura esperada de portfolio.json.');
+        }
+        const base = structuredClone(STARTER);
+        state = {
+          ...base,
+          ...parsed,
+          sections: {
+            about: { ...base.sections.about, ...(parsed.sections?.about || {}) },
+            skills: { ...base.sections.skills, ...(parsed.sections?.skills || {}) },
+            experience: { ...base.sections.experience, ...(parsed.sections?.experience || {}) },
+            projects: { ...base.sections.projects, ...(parsed.sections?.projects || {}) },
+            education: { ...base.sections.education, ...(parsed.sections?.education || {}) },
+            contact: { ...base.sections.contact, ...(parsed.sections?.contact || {}) },
+          },
+          ui: { ...base.ui, ...(parsed.ui || {}) },
+        };
+        state.portraitImage = normalizeImagePath(state.portraitImage) || undefined;
+        for (const proj of state.projects || []) {
+          if (proj.image) proj.image = normalizeImagePath(proj.image) || undefined;
+        }
+        render();
+        setStatus(`Cargado correctamente desde ${sourceLabel}.`, 'ok');
+      }
+
+      imagesDirBtn.addEventListener('click', async () => {
+        if (!('showDirectoryPicker' in window)) {
+          setStatus('Tu navegador no permite seleccionar carpetas para escritura. Usa Chrome o Edge.', 'err');
+          return;
+        }
+        imagesDirHandle = null;
+        await ensureImagesDir();
+      });
+
+      document.getElementById('btn-open').addEventListener('click', async () => {
+        if ('showOpenFilePicker' in window) {
+          try {
+            const [handle] = await window.showOpenFilePicker({
+              types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }],
+            });
+            fileHandle = handle;
+            const file = await handle.getFile();
+            applyLoadedJson(await file.text(), file.name);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        fileInput.click();
+      });
+
+      fileInput.addEventListener('change', async () => {
+        const file = fileInput.files && fileInput.files[0];
+        if (!file) return;
+        try {
+          applyLoadedJson(await file.text(), file.name);
+        } catch (err) {
+          setStatus('Error al cargar el archivo: ' + (err.message || err), 'err');
+        }
+        fileInput.value = '';
+      });
+
+      document.getElementById('btn-save').addEventListener('click', async () => {
+        const json = JSON.stringify(cleanData(state), null, 2) + '\n';
+        if (fileHandle && 'createWritable' in fileHandle) {
+          try {
+            const writable = await fileHandle.createWritable();
+            await writable.write(json);
+            await writable.close();
+            setStatus(`Guardado directamente en ${fileHandle.name}.`, 'ok');
+            return;
+          } catch (err) {
+            setStatus('No se pudo sobrescribir el archivo; se descargará una copia.', 'err');
+          }
+        }
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'portfolio.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        setStatus('Archivo portfolio.json descargado. Reemplaza src/data/portfolio.json con él.', 'ok');
+      });
+
+      document.getElementById('btn-copy').addEventListener('click', async () => {
+        const json = JSON.stringify(cleanData(state), null, 2) + '\n';
+        try {
+          await navigator.clipboard.writeText(json);
+          setStatus('JSON copiado al portapapeles.', 'ok');
+        } catch {
+          setStatus('No se pudo copiar automáticamente; usa «Guardar portfolio.json».', 'err');
+        }
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        state = structuredClone(STARTER);
+        fileHandle = null;
+        render();
+        setStatus('Restablecido con la estructura de ejemplo.');
+      });
+
+      document.getElementById('btn-theme').addEventListener('click', () => {
+        if (document.documentElement.dataset.theme === 'dark') {
+          delete document.documentElement.dataset.theme;
+        } else {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      });
+
+      render();
+    </script>
+  </body>
+</html>

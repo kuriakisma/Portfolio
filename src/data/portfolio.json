@@ -1,0 +1,310 @@
+{
+  "siteTitle": "Ismael Pérez — Tecnico informatico | Portfolio",
+  "siteDescription": "Tecnico Informático e Inteligencia Artificial",
+  "brandLabel": "Mi Portfolio",
+  "name": "Ismael Pérez Marín",
+  "role": "Técnico informático multidisciplinar | Sistemas, infraestructura tecnológica, inteligencia artificial y electrónica",
+  "heroSummary": "Técnico de Sistemas e Infraestructura IT, Inteligencia Artificial y Solución de problemas. Para un desarrollo y crecimiento sostenible.\n",
+  "heroPrimaryCta": "Ver proyectos",
+  "heroSecondaryCta": "Contactar",
+  "heroFacts": [
+    {
+      "label": "Enfoque principal",
+      "value": "Rendimiento, Cyberseguridad, Alta disponibilidad, IA"
+    },
+    {
+      "label": "Tecnologías clave",
+      "value": "Ollama, Docker, Proxmox, Linux server, Fedora, Opencode, Claude, ChatGPT, Antigravity, Python"
+    },
+    {
+      "label": "Ubicación",
+      "value": "Las Palmas de Gran Canaria, España"
+    }
+  ],
+  "navigation": [
+    {
+      "label": "Inicio",
+      "href": "#inicio"
+    },
+    {
+      "label": "Sobre mí",
+      "href": "#sobre-mi"
+    },
+    {
+      "label": "Habilidades",
+      "href": "#habilidades"
+    },
+    {
+      "label": "Experiencia",
+      "href": "#experiencia"
+    },
+    {
+      "label": "Proyectos",
+      "href": "#proyectos"
+    },
+    {
+      "label": "Educación",
+      "href": "#educacion"
+    },
+    {
+      "label": "Contacto",
+      "href": "#contacto"
+    }
+  ],
+  "aboutParagraphs": [
+    "Hola! Soy técnico multidisciplinar, con marcada orientación práctica hacia la configuración, optimización y resolución de problemas en entornos tecnológicos. Cuento con conocimientos en sistemas operativos Windows y Linux, administración de entornos locales, virtualización y contenedorización, y diagnóstico de hardware y software.",
+    "Destaco por mi capacidad para analizar incidencias técnicas desde una perspectiva integral, identificar posibles causas y desarrollar soluciones mediante investigación, experimentación y validación técnica. Tengo especial interés en la infraestructura autohospedada (self-hosted), la inteligencia artificial ejecutada localmente y la automatización de flujos de trabajo mediante modelos de lenguaje y agentes de programación."
+  ],
+  "aboutMoreLabel": "Más información sobre mí",
+  "aboutInterests": [
+    {
+      "title": "Simplicidad, cuidado al detalle",
+      "description": "Me motiva diseñar soluciones sencillas y precisas para problemas concretos. Creo que los pequeños detalles marcan la diferencia."
+    },
+    {
+      "title": "Hardware, rendimiento y segunda vida",
+      "description": "Me fascina reparar, actualizar y ajustar equipos informaticos buscando exprimir al máximo cada componente. También modifico hardware y software para reutilizar equipos antiguos, alargar su vida útil y reducir el impacto ambiental."
+    },
+    {
+      "title": "Ingeniería inversa y mejora continua",
+      "description": "Desde que era un niño pequeño, no he parado de desmontar cosas. Disfruto analizando sistemas por dentro para entender cómo funcionan realmente. Desarmar una idea o herramienta existente es la base para detectar mejoras y construir alternativas más sólidas y eficientes."
+    },
+    {
+      "title": "Un poco más sobre mi",
+      "description": "Mis pasatiempos principales son los PC Gamer y videojuegos. Los cubos de Rubik y puzles.\nResolver cubos de Rubik, acertijos lógicos, puzles y videojuegos forma parte de mi día a día. Cada reto me permite entrenar el pensamiento estructurado, la paciencia y la búsqueda de estrategias creativas."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Lenguajes",
+      "items": [
+        {
+          "name": "Python",
+          "level": "Intermedio"
+        },
+        {
+          "name": "Javascript",
+          "level": "Intermedio"
+        },
+        {
+          "name": "HTML5",
+          "level": "Avanzado"
+        },
+        {
+          "name": "CSS3",
+          "level": "Intermedio"
+        },
+        {
+          "name": "Nivel de Inglés",
+          "level": "Experto"
+        }
+      ]
+    },
+    {
+      "title": "Tecnologias",
+      "items": [
+        {
+          "name": "Docker",
+          "level": "Avanzado"
+        },
+        {
+          "name": "Proxmox",
+          "level": "Avanzado"
+        },
+        {
+          "name": "Opensense",
+          "level": "Avanzado"
+        },
+        {
+          "name": "Visual Studio Code (VSCodium)",
+          "level": "Avanzado"
+        },
+        {
+          "name": "SSH",
+          "level": "Avanzado"
+        }
+      ]
+    },
+    {
+      "title": "Python e IA",
+      "items": [
+        {
+          "name": "Python Pandas",
+          "level": "Intermedio"
+        },
+        {
+          "name": "Huggingface",
+          "level": "Intermedio"
+        },
+        {
+          "name": "Gradio",
+          "level": "Intermedio"
+        },
+        {
+          "name": "Ollama",
+          "level": "Intermedio"
+        }
+      ]
+    },
+    {
+      "title": "Tecnologias a investigar en progfundidad",
+      "items": [
+        {
+          "name": "RAG",
+          "level": "Básico"
+        },
+        {
+          "name": "Obsidian",
+          "level": "Básico"
+        },
+        {
+          "name": "MongoDB",
+          "level": "Básico"
+        },
+        {
+          "name": "Unsloth",
+          "level": "Intermedio"
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "role": "Técnico Informático y de Atención al Cliente",
+      "company": "2005 INFORMATICA CYBERYUMBO SLU",
+      "periodLabel": " 2023 a la fecha",
+      "startDate": "2023-11",
+      "summary": "Solucion de problemas y averias + Multidisciplina+ Miles de clientes contentos y aparatos salvados.",
+      "technologies": [
+        "Multimetro",
+        "Microsoldadura",
+        "Cautin JBC",
+        "Pistola de calor",
+        "Desbloqueo FRP",
+        "etc"
+      ]
+    },
+    {
+      "role": "FCT, DESARROYO Y MANTENIMIENTO DE SITIOS WEB",
+      "company": "EL MAR LUXURY TOURS",
+      "periodLabel": "Formacion en centros de trabajo",
+      "startDate": "2023-04",
+      "summary": "Desarrollo y Mantenimiento + Wordpress + Diseño exquisito.",
+      "technologies": [
+        "Wordpress",
+        "Pluggins",
+        "HTML",
+        "Javascript",
+        "PHP",
+        "MySQL",
+        "CSS"
+      ],
+      "endDate": "2023-05"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Home Lab - Server",
+      "description": "Proyecto de crecimiento continuo de Home Server. Al principio utilizaba mi propio odenador para hostear servicios pero poco a poco he ido montando y mejorando mi propio servidor, siempre dentro del presupuesto. Ahora tengo un Dual Intel Xeon E5-6410 10c 20t cada uno. Total de 20 cores. 32Gb RAM DDR4 ECC de servidor a 2133Mhz + SSD y discos duros de 500Gb(2 o 3 unidades) - 1Tb(2 unidades) con diferentes tecnologías de almacenamiento y redundancia de datos(Raid), Tarjetas de red de 1Gbit y de 10Gbit. Futura expansión: Montaje en rack",
+      "stack": [
+        "Debian Server",
+        "TailScale",
+        "FTP",
+        "SSH",
+        "Servicios y rutinas"
+      ],
+      "role": "Administrador de Sistemas e Infraestructura",
+      "outcome": "Resultado verificable."
+    }
+  ],
+  "education": [
+    {
+      "title": "Especialización en Inteligencia Artificial y Big Data",
+      "institution": "CIFP Cesar Manrique(Santa Cruz de Tenerife)",
+      "periodLabel": "2025 a actualidad",
+      "startDate": "2025-10",
+      "detail": "Esta Especializacion se centra en comprender el transfondo y la historia de la inteligencia artificial. Diferentes tecnologias que se usan para desarroyar modelos. La llegada de los modelos Transformers y como interpretan el lenguaje natural, pasando por direfentes tecnologias para entrenar modelos, crear datasets validos para entrenar, el uso de agentes y como utilizar la IA generativa desde un punto de vista ético y con fundamento.  "
+    },
+    {
+      "title": "TÉCNICO SUPERIOR EN ADMINISTRACIÓN DE SISTEMAS INFORMÁTICOS EN RED",
+      "institution": "CIFP Cesar Manrique(Santa Cruz de Tenerife)",
+      "periodLabel": "2021 - 2023",
+      "startDate": "2021-09",
+      "detail": "Formación especializada en administración y mantenimiento de sistemas informáticos, infraestructura de redes y servicios empresariales. Incluye la instalación, configuración y administración de sistemas operativos Windows y Linux, gestión de servidores, diseño y mantenimiento de redes, virtualización, bases de datos, servicios web, almacenamiento, copias de seguridad, alta disponibilidad y seguridad informática. También abarca la automatización de tareas, la gestión de recursos tecnológicos y la resolución de incidencias en entornos profesionales.",
+      "endDate": "2023-05"
+    },
+    {
+      "title": "BACHILLERATO CIENTÍFICO-TECNOLÓGICO",
+      "institution": "IES Pablo Montesino, Las Palmas de Gran Canaria",
+      "periodLabel": "2018 - 2021",
+      "startDate": "2018",
+      "detail": "",
+      "endDate": "2021"
+    },
+    {
+      "title": "EDUCACIÓN SECUNDARIA OBLIGATORIA(ESO)",
+      "institution": "IES Pablo Montesino, Las Palmas de Gran Canaria",
+      "periodLabel": "2014 a 2018",
+      "startDate": "2014",
+      "detail": "",
+      "endDate": "2018"
+    }
+  ],
+  "contactLead": "¿Tienes un proyecto en mente? Escríbeme.",
+  "email": "ismaelpmarin@gmail.com",
+  "location": "Las palmas de Gran Canaria, España",
+  "contactChannels": [
+    {
+      "label": "Correo",
+      "value": "ismaelpmarin@gmail.com",
+      "href": "mailto:ismaelpmarin@gmail.com"
+    }
+  ],
+  "sameAs": [
+    "https://github.com/kuriakisma"
+  ],
+  "footerNote": "Portfolio creado por Ismael Pérez — Código limpio, accesibilidad y rendimiento web.",
+  "sections": {
+    "about": {
+      "title": "Sobre mí",
+      "summary": "Este soy yo."
+    },
+    "skills": {
+      "title": "Habilidades técnicas",
+      "summary": "Las cualidades y herramientas que uso en mi día a día",
+      "moreLabel": "Más categorías"
+    },
+    "experience": {
+      "title": "Experiencia profesional",
+      "summary": "Mi trayectoria",
+      "moreLabel": "Más experiencia"
+    },
+    "projects": {
+      "title": "Proyectos destacados",
+      "summary": "Selección de proyectos",
+      "moreLabel": "Más proyectos"
+    },
+    "education": {
+      "title": "Educación",
+      "summary": "Formación académica y certificaciones, a parte de miles de horas de tutoriales en youtube...",
+      "moreLabel": "Más formación"
+    },
+    "contact": {
+      "title": "Contacto",
+      "summary": "Canales directos para oportunidades laborales",
+      "ctaLabel": "Escribir por correo"
+    }
+  },
+  "ui": {
+    "skipLink": "Saltar al contenido principal",
+    "menuButton": "Menú",
+    "footerEmailLabel": "Correo",
+    "footerTopLabel": "Volver arriba",
+    "projectRepoLabel": "Ver código",
+    "projectDemoLabel": "Demo en vivo",
+    "projectRoleLabel": "Rol",
+    "projectOutcomeLabel": "Resultado",
+    "currentLabel": "Actualidad"
+  },
+  "portraitImage": "/images/pxl_20250829_190147533.portrait.jpg"
+}

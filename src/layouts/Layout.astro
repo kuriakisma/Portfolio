@@ -23,6 +23,7 @@ const currentYear = new Date().getFullYear();
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#09111d" />
     <meta property="og:type" content="profile" />
@@ -51,7 +52,7 @@ const currentYear = new Date().getFullYear();
     </script>
   </head>
   <body>
-    <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
+    <a href="#contenido" class="skip-link">{portfolio.ui.skipLink}</a>
 
     <header class="site-header">
       <div class="container">
@@ -123,7 +124,7 @@ const currentYear = new Date().getFullYear();
                 <line x1="4" y1="12" x2="20" y2="12" />
                 <line x1="4" y1="17" x2="20" y2="17" />
               </svg>
-              <span>Menú</span>
+              <span>{portfolio.ui.menuButton}</span>
             </button>
           </div>
 
@@ -156,13 +157,13 @@ const currentYear = new Date().getFullYear();
           </div>
 
           <ul class="footer-links" aria-label="Enlaces del pie de página">
-            <li><a href={`mailto:${portfolio.email}`}>Correo</a></li>
+            <li><a href={`mailto:${portfolio.email}`}>{portfolio.ui.footerEmailLabel}</a></li>
             {portfolio.sameAs.map((url) => (
               <li>
                 <a href={url}>{url.includes('linkedin') ? 'LinkedIn' : 'GitHub'}</a>
               </li>
             ))}
-            <li><a href="#inicio">Volver arriba</a></li>
+            <li><a href="#inicio">{portfolio.ui.footerTopLabel}</a></li>
           </ul>
         </div>
 

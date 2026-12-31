@@ -50,6 +50,11 @@ discarded-ideas/
 # Pruebas externas de cubo Rubik (no parte del portfolio)
 tests/rubik/
 
+# Datos personales privados (nunca se suben a GitHub)
+portfolio.private.json
+*.private.json
+public/images/*
+
 # Capturas y artefactos temporales
 *.tmp
 *.bak
